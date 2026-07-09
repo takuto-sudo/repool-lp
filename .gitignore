@@ -4,3 +4,10 @@ dashboard.html
 .DS_Store
 images/*.mp4
 assets/ElevenLabs_*
+
+# 内部資料・参考サイト複製・検討ドラフト（公開しない）
+*.zip
+oto-copy/
+redesign-*.html
+site_build_instructions.md
+assets/lottie/__test_*.html
