@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RePool Lottie プレビュー</title>
+<style>
+  :root{
+    --canvas:#faf9f3;
+    --forest:#0a1f16;
+    --ink:#12150e;
+    --green:#0b8f5b;
+    --lime:#2ee08f;
+    --line:#e5e3d4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    background:var(--canvas);
+    color:var(--ink);
+    padding:40px 24px 80px;
+    line-height:1.7;
+  }
+  h1{font-size:24px;font-weight:800;margin-bottom:6px}
+  p.sub{color:#525848;font-size:14px;margin-bottom:32px}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:26px;
+    max-width:1160px;
+    margin:0 auto;
+  }
+  .card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 12px 30px -22px rgba(10,46,30,.3);
+  }
+  .card h2{
+    font-size:14px;font-weight:700;
+    padding:14px 16px;border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .card h2 small{font-weight:500;color:#878d79;font-family:ui-monospace,monospace;font-size:11px}
+  .stage{width:100%;min-height:280px;display:flex;align-items:center;justify-content:center;padding:14px}
+  /* aggregator は明るい紙色の枠 */
+  .stage.paper{background:var(--canvas)}
+  /* 残り3本は濃フォレストの枠 */
+  .stage.forest{background:var(--forest)}
+  /* 出金セクション用3本は白カードの枠（本番の .wd-card2 背景=#fff） */
+  .stage.white{background:#ffffff}
+  .anim{width:100%;height:auto}
+  .err{color:#b02525;font-size:12px;padding:12px 16px;font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+  <h1>RePool Lottie プレビュー</h1>
+  <p class="sub">4本のアニメーションをサイト配色の背景に載せて表示しています（svg描画・ループ再生）。</p>
+  <div class="grid">
+    <div class="card">
+      <h2>aggregator <small>960x720 / 6s</small></h2>
+      <div class="stage paper" id="s1"><div class="anim" id="a1"></div></div>
+    </div>
+    <div class="card">
+      <h2>fees-accrue <small>480x480 / 5s</small></h2>
+      <div class="stage forest" id="s2"><div class="anim" id="a2"></div></div>
+    </div>
+    <div class="card">
+      <h2>price-swing <small>480x480 / 5s</small></h2>
+      <div class="stage forest" id="s3"><div class="anim" id="a3"></div></div>
+    </div>
+    <div class="card">
+      <h2>hero-particles <small>720x480 / 8s</small></h2>
+      <div class="stage forest" id="s4"><div class="anim" id="a4"></div></div>
+    </div>
+    <div class="card">
+      <h2>withdraw-funds <small>480x480 / 5s</small></h2>
+      <div class="stage white" id="s5"><div class="anim" id="a5"></div></div>
+    </div>
+    <div class="card">
+      <h2>withdraw-fees <small>480x480 / 5s</small></h2>
+      <div class="stage white" id="s6"><div class="anim" id="a6"></div></div>
+    </div>
+    <div class="card">
+      <h2>withdraw-clock <small>480x480 / 5s</small></h2>
+      <div class="stage white" id="s7"><div class="anim" id="a7"></div></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script>
+    var files = [
+      {el:"a1", path:"aggregator.json"},
+      {el:"a2", path:"fees-accrue.json"},
+      {el:"a3", path:"price-swing.json"},
+      {el:"a4", path:"hero-particles.json"},
+      {el:"a5", path:"withdraw-funds.json"},
+      {el:"a6", path:"withdraw-fees.json"},
+      {el:"a7", path:"withdraw-clock.json"}
+    ];
+    files.forEach(function(f){
+      try{
+        lottie.loadAnimation({
+          container: document.getElementById(f.el),
+          renderer: "svg",
+          loop: true,
+          autoplay: true,
+          path: f.path
+        });
+      }catch(e){
+        document.getElementById(f.el).innerHTML =
+          '<div class="err">読み込みエラー: '+f.path+' — '+e.message+'</div>';
+      }
+    });
+  </script>
+</body>
+</html>

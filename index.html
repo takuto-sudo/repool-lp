@@ -4,209 +4,493 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow"><!-- 公開レビュー用：検索エンジンに登録させない（公開時に削除） -->
-<title>RePool｜DeFiの手数料収入を、ほったらかしで。</title>
+<title>RePool｜DeFiの手数料収入を、おまかせで。</title>
 <meta name="description" content="通貨の値動きに賭けるのではなく、DeFiの「取引手数料収入」を受け取る。RePoolは複数のプールを束ね、手数料が貯まりやすい場所へ自動で配分する日本語対応のDeFi手数料アグリゲーターです。送るだけ・いつでも出金・月次レポート。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
+  /* ============================================================
+     デザイントークン（指示書 §1）
+     ============================================================ */
   :root{
-    --canvas:#faf9f3;        /* 温かいペーパーホワイト */
-    --canvas-2:#f1f0e6;      /* 一段深いペーパー（淡色セクション） */
-    --card:#ffffff;
-    --ink:#12150e;           /* 温かみのある黒に近い文字色 */
-    --ink-soft:#525848;
-    --ink-faint:#878d79;
-    --line:#e5e3d4;          /* 温かいヘアライン */
-    --forest:#0a1f16;        /* 暗部セクションの濃いフォレスト */
-    --forest-2:#061309;
-    --green:#0b8f5b;         /* 収益＝エメラルド（メイン） */
-    --green-deep:#076a44;
-    --lime:#2ee08f;          /* ライブ／積み上がり強調 */
-    --lime-soft:#e3f7ec;
-    --gold:#a9863a;          /* プレミアム差し色（控えめ） */
-    --shadow:0 24px 60px -28px rgba(10,46,30,.34);
-    --shadow-sm:0 12px 30px -18px rgba(10,46,30,.26);
+    --blue:#0b8f5b;          /* Primary Green */
+    --blue-2:#12a56b;        /* Primary Green（明） */
+    --blue-mid:#12a56b;      /* グラデ中間 */
+    --blue-deep:#076a44;     /* グラデ深部 */
+    --blue-grad:radial-gradient(circle at 40% 40%, #0e9f66 0%, #0b8f5b 45%, #06402c 100%);
+    --cyan:#2ee08f;          /* Accent Lime */
+    --cyan-2:#26c47d;        /* Accent Lime（濃） */
+    --navy:#0a1f16;          /* Dark Forest */
+    --navy-2:#061309;        /* Dark Forest（深） */
+    --text-navy:#076a44;     /* 紙背景上の数字・強調 */
+    --ink:#12150e;           /* 本文黒 */
+    --gray:#f1f0e6;          /* 淡色 紙 BG */
+    --white:#faf9f3;         /* ページ地（ペーパーホワイト） */
+    --line:#e5e3d4;          /* ヘアライン */
+    --ink-soft:#525848;      /* やわらか本文 */
+    --ink-faint:#878d79;     /* 補足テキスト */
+    --shadow:0 26px 60px -30px rgba(10,46,30,.4);
+    --shadow-sm:0 14px 34px -22px rgba(10,46,30,.32);
+    --shadow-hover:0 22px 48px -26px rgba(11,143,91,.4);
     --r:18px;
-    --maxw:1160px;
+    --maxw:1280px;
+    --space-side:clamp(20px,4vw,56px);
+    --ease:cubic-bezier(.16,1,.3,1);
+    --dur:.8s;
+    --dur-fast:.24s;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;overflow-x:hidden}
+  html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:112px}
   body{
-    font-family:"Noto Sans JP",system-ui,sans-serif;
+    font-family:"Noto Sans JP",system-ui,-apple-system,sans-serif;
     color:var(--ink);
-    background:var(--canvas);
+    background:var(--white);
     line-height:1.85;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  h1,h2,h3,.disp{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:.005em;text-wrap:balance}
-  p,li,summary,.lead-q{text-wrap:pretty}
-  .nb{display:inline-block}  /* 文節単位の改行制御：意味のまとまりの途中で折り返さない */
-  .mono{font-family:"Spline Sans Mono",ui-monospace,monospace;font-feature-settings:"tnum";}
+  h1,h2,h3,.disp{letter-spacing:.005em;text-wrap:balance;font-weight:900}
+  p,li,summary{text-wrap:pretty}
+  .nb{display:inline-block}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--space-side)}
   section{position:relative}
+  img,svg{max-width:100%}
+
   .eyebrow{
     display:inline-flex;align-items:center;gap:9px;
-    font-family:"Spline Sans Mono",monospace;
-    font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--green-deep);
+    font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--blue);
   }
-  .eyebrow::before{content:"";width:18px;height:1.5px;background:var(--green);display:inline-block}
+  .eyebrow::before{content:"";width:20px;height:2px;background:var(--blue);display:inline-block}
+  .eyebrow.on-dark{color:var(--cyan)}
+  .eyebrow.on-dark::before{background:var(--cyan)}
 
-  /* ===== Header ===== */
-  header{position:sticky;top:0;z-index:50;background:rgba(250,249,243,.84);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{display:flex;align-items:center;gap:11px;font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:21px;letter-spacing:-.01em;color:var(--ink)}
-  .logo .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(150deg,var(--lime),var(--green-deep));position:relative;overflow:hidden;box-shadow:0 6px 16px -6px rgba(11,143,91,.6)}
-  .logo .mark::after{content:"";position:absolute;inset:3px;border-radius:6px;border:1.5px solid rgba(255,255,255,.7);border-right-color:transparent;border-bottom-color:transparent}
-  .nav-links{display:flex;gap:32px;font-size:14.5px;font-weight:500;color:var(--ink-soft)}
-  .nav-links a:hover{color:var(--green-deep)}
-  .nav-cta{display:flex;align-items:center;gap:16px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px;padding:13px 24px;border-radius:12px;transition:.22s;cursor:pointer;border:none;font-family:inherit}
-  .btn-line{background:#06c755;color:#fff;box-shadow:0 12px 26px -12px rgba(6,199,85,.65)}
-  .btn-line:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(6,199,85,.7)}
+  /* ボタン */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:15px;padding:14px 26px;border-radius:12px;cursor:pointer;border:none;font-family:inherit;transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+  .btn svg{width:18px;height:18px}
+  .btn-blue{background:linear-gradient(135deg,var(--blue-2),var(--blue));color:#fff;box-shadow:0 14px 30px -14px rgba(11,143,91,.7)}
+  .btn-blue:hover{transform:translateY(-2px);box-shadow:0 20px 38px -14px rgba(11,143,91,.8)}
+  .btn-white{background:#fff;color:var(--blue-deep)}
+  .btn-white:hover{transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(0,0,0,.4)}
+  .btn-navy{background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.16)}
+  .btn-navy:hover{transform:translateY(-2px);background:var(--navy-2)}
   .btn-ghost{color:var(--ink);border:1.5px solid var(--line);background:transparent}
-  .btn-ghost:hover{border-color:var(--green);color:var(--green-deep)}
-  .btn-dark{background:var(--ink);color:#fff}
-  .btn-dark:hover{transform:translateY(-2px);background:#000}
-  .nav .btn-line{padding:11px 20px;font-size:14px}
-  .nav-login{font-size:14px;font-weight:600;color:var(--ink-soft)}
-  .nav-login:hover{color:var(--green-deep)}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .btn-cyan{background:linear-gradient(135deg,var(--cyan),var(--cyan-2));color:#06402c;font-weight:700}
+  .btn-cyan:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(46,224,143,.6)}
 
-  /* ===== Hero ===== */
-  .hero{padding:74px 0 64px;position:relative;overflow:hidden;background:
-    radial-gradient(820px 460px at 84% -6%,rgba(46,224,143,.16),transparent 62%),
-    radial-gradient(680px 560px at 4% 4%,rgba(11,143,91,.08),transparent 55%),
-    var(--canvas)}
-  .hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:48px;align-items:center}
-  .hero h1{font-size:clamp(31px,3.7vw,49px);font-weight:900;line-height:1.26;margin:22px 0 18px}
-  .hero h1 .hl{color:var(--green-deep);background:linear-gradient(180deg,transparent 58%,var(--lime-soft) 58%);padding:0 .06em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-  .hero p.lead{font-size:17.5px;color:var(--ink-soft);max-width:528px;margin-bottom:8px}
-  .hero p.lead b{color:var(--ink);font-weight:700}
-  .note{font-size:12px;color:var(--ink-faint);line-height:1.7;max-width:500px}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 20px}
-  .chips{display:flex;flex-wrap:wrap;gap:10px}
-  .chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);padding:8px 13px;border-radius:10px}
-  .chip svg{width:15px;height:15px;color:var(--green)}
+  /* ============================================================
+     上部ユーティリティバー（§2-1）
+     ============================================================ */
+  .utilbar{background:var(--navy);color:#c6d6cc;font-size:12.5px;height:40px}
+  .utilbar .wrap{display:flex;align-items:center;justify-content:flex-end;height:40px;gap:10px}
+  .utilbar .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(46,224,143,.5);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,224,143,.5)}70%{box-shadow:0 0 0 6px rgba(46,224,143,0)}100%{box-shadow:0 0 0 0 rgba(46,224,143,0)}}
+  @media(max-width:820px){.utilbar{display:none}}
 
-  /* Hero visual card — 手数料リアルタイム積み上げ */
-  .hero-card{background:var(--forest);color:#eaf3ee;border-radius:22px;box-shadow:var(--shadow);padding:26px 26px 22px;position:relative;overflow:hidden}
-  .hero-card::before{content:"";position:absolute;inset:0;background:
-    radial-gradient(420px 220px at 88% -20%,rgba(46,224,143,.32),transparent 60%),
-    radial-gradient(360px 280px at -10% 120%,rgba(11,143,91,.3),transparent 60%);pointer-events:none}
-  .hc-head{display:flex;justify-content:space-between;align-items:center;position:relative}
-  .hc-head .t{font-family:"Spline Sans Mono",monospace;font-size:11.5px;letter-spacing:.04em;color:#8fb6a4}
-  .hc-head .live{font-family:"Spline Sans Mono",monospace;font-size:11px;font-weight:600;color:var(--lime);display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.08em}
-  .hc-head .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(46,224,143,.6);animation:pulse 1.8s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,224,143,.55)}70%{box-shadow:0 0 0 7px rgba(46,224,143,0)}100%{box-shadow:0 0 0 0 rgba(46,224,143,0)}}
-  .hc-label{font-size:12.5px;color:#8fb6a4;margin-top:18px;position:relative}
-  .hc-accrual{font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:clamp(30px,4.6vw,44px);letter-spacing:-.02em;line-height:1.1;margin-top:2px;position:relative;color:#fff}
-  .hc-accrual .yen{color:var(--lime)}
-  .hc-accrual .blink{display:inline-block;width:2px;height:.9em;background:var(--lime);margin-left:3px;vertical-align:-2px;animation:blink 1.05s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .hc-sub{font-size:11.5px;color:#7ba590;margin-top:4px;position:relative}
-  .chart{display:flex;align-items:flex-end;gap:6px;height:96px;margin:20px 0 6px;position:relative}
-  .bar{flex:1;background:linear-gradient(to top,var(--green-deep),var(--lime));border-radius:5px 5px 0 0;opacity:.9;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) backwards}
-  @keyframes grow{from{height:0!important;opacity:0}}
-  .chart-x{display:flex;justify-content:space-between;font-family:"Spline Sans Mono",monospace;font-size:10px;color:#5f8273;position:relative}
-  .hc-foot{display:flex;gap:8px;margin-top:18px;position:relative}
-  .hc-stat{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:11px 13px}
-  .hc-stat .l{font-size:10.5px;color:#8fb6a4}
-  .hc-stat .v{font-family:"Spline Sans Mono",monospace;font-weight:600;font-size:16px;color:#fff;margin-top:1px}
+  /* ============================================================
+     ヘッダー（§2-2 sticky）
+     ============================================================ */
+  header{position:sticky;top:0;z-index:50;width:100%;background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);box-shadow:0 2px 20px -14px rgba(10,46,30,.4)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.01em;color:var(--ink)}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:var(--blue-grad);position:relative;overflow:hidden;box-shadow:0 6px 16px -6px rgba(11,143,91,.6);flex:none}
+  .logo .mark svg{position:absolute;inset:0;width:100%;height:100%}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;font-weight:700;color:var(--ink-soft)}
+  .nav-links a{transition:color var(--dur-fast) ease}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:11px 20px;font-size:14px}
+  .hamb{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+  .hamb span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+  .hamb.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamb.open span:nth-child(2){opacity:0}
+  .hamb.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:980px){
+    .nav-links{display:none}
+    .nav-cta .btn-ghost{display:none}
+    .hamb{display:flex}
+  }
+  /* モバイルメニュー */
+  .mobile-menu{position:fixed;inset:0 0 0 auto;width:min(320px,84vw);background:#fff;z-index:60;transform:translateX(100%);transition:transform .35s var(--ease);box-shadow:-20px 0 50px -20px rgba(10,46,30,.4);display:flex;flex-direction:column;padding:26px 24px;gap:6px}
+  .mobile-menu.open{transform:none}
+  .mobile-menu .mm-close{align-self:flex-end;background:none;border:none;font-size:26px;cursor:pointer;color:var(--ink);line-height:1;padding:4px 8px}
+  .mobile-menu a{padding:14px 6px;font-size:16px;font-weight:700;border-bottom:1px solid var(--line);color:var(--ink)}
+  .mobile-menu .btn{margin-top:14px;width:100%}
+  .menu-backdrop{position:fixed;inset:0;background:rgba(6,19,9,.5);z-index:55;opacity:0;pointer-events:none;transition:opacity .35s ease}
+  .menu-backdrop.open{opacity:1;pointer-events:auto}
 
-  /* ===== Marquee（対応プロトコル）===== */
-  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--canvas-2);overflow:clip;max-width:100%;padding:18px 0}
-  .mq-label{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);text-align:center;margin-bottom:12px}
-  .mq-track{display:flex;gap:46px;width:max-content;animation:scroll 26s linear infinite}
-  .mq-track span{font-family:"Spline Sans Mono",monospace;font-weight:600;font-size:17px;color:var(--ink-soft);opacity:.55;white-space:nowrap;display:flex;align-items:center;gap:9px}
-  .mq-track span::before{content:"◆";color:var(--green);font-size:9px}
+  /* ============================================================
+     チャットウィジェット（§2-3 fixed 右下）
+     ============================================================ */
+  .chat-widget{position:fixed;right:20px;bottom:22px;z-index:45;width:min(300px,calc(100vw - 40px));background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#eaf3ee;border-radius:18px;padding:18px 18px 16px;border:1px solid rgba(46,224,143,.24);box-shadow:0 24px 50px -22px rgba(6,19,9,.7),0 0 40px -18px rgba(46,224,143,.35);transition:transform .4s var(--ease),opacity .4s var(--ease)}
+  .chat-widget.hidden{transform:translateY(30px) scale(.96);opacity:0;pointer-events:none}
+  .chat-widget .cw-close{position:absolute;top:10px;right:12px;background:none;border:none;color:#8fb6a4;font-size:20px;cursor:pointer;line-height:1;padding:2px 6px}
+  .chat-widget .cw-close:hover{color:#fff}
+  .chat-widget .cw-title{display:flex;align-items:center;gap:9px;font-weight:900;font-size:15.5px}
+  .chat-widget .cw-title .ic{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--cyan-2));display:grid;place-items:center;flex:none}
+  .chat-widget .cw-title .ic svg{width:17px;height:17px;color:#06402c}
+  .chat-widget .cw-sub{font-size:11.5px;color:#8fb6a4;margin:9px 0 13px;line-height:1.6}
+  .chat-widget .btn-cyan{width:100%;padding:11px;font-size:14px}
+  @media(max-width:520px){.chat-widget{right:12px;bottom:14px}}
+
+  /* ============================================================
+     ヒーロー（§3-1）
+     ============================================================ */
+  .hero{position:relative;background:var(--blue-grad);color:#fff;overflow:hidden;isolation:isolate}
+  .hero-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+  .hero-watermark{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+  .hero-watermark span{font-size:clamp(48px,11vw,168px);font-weight:900;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.6);opacity:.06;white-space:nowrap;line-height:1;text-align:center;transform:rotate(-4deg)}
+  .hero-inner{position:relative;z-index:3;max-width:var(--maxw);margin:0 auto;padding:clamp(64px,10vw,110px) var(--space-side) 0}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(46,224,143,.9),rgba(38,196,125,.9));color:#06402c;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(46,224,143,.6)}
+  .hero-lead{margin-top:22px;font-size:clamp(15px,1.7vw,18px);color:#cfe6da;font-weight:700}
+  .hero h1{font-size:clamp(40px,7vw,92px);font-weight:900;line-height:1.05;margin-top:12px;text-shadow:0 6px 30px rgba(10,20,80,.4)}
+  .hero h1 .l{display:block;overflow:hidden}
+  .hero h1 .l-i{display:inline-block}
+  .hero-sub{margin-top:26px;font-size:clamp(15px,1.8vw,19px);color:#e6efe9;max-width:34em;line-height:1.9}
+  .hero-sub .cy{color:var(--cyan);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-cta .btn{font-size:16px;padding:16px 30px}
+  /* スタッツ帯 */
+  .stats-band{position:relative;z-index:3;max-width:var(--maxw);margin:clamp(48px,7vw,80px) auto 0;padding:28px var(--space-side) 0;border-top:1px solid rgba(255,255,255,.16)}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+  .stat{text-align:left}
+  .stat .num{font-weight:900;font-size:clamp(26px,3.2vw,40px);color:var(--cyan);line-height:1.05;letter-spacing:-.01em}
+  .stat .num .u{font-size:.45em;font-weight:700;color:var(--cyan-2);margin-left:2px}
+  .stat .lbl{font-size:12.5px;color:#c6d6cc;margin-top:6px}
+  .stats-note{max-width:var(--maxw);margin:18px auto 0;padding:0 var(--space-side) clamp(40px,6vw,64px);font-size:12px;color:#8fb6a4;line-height:1.7}
+  @media(max-width:820px){
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:22px 18px}
+  }
+  @media(max-width:420px){.stats-grid{grid-template-columns:1fr 1fr}}
+
+  /* ============================================================
+     LogoMarquee（§3-2）
+     ============================================================ */
+  .marquee{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;max-width:100%;padding:26px 0}
+  .mq-label{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);text-align:center;margin-bottom:16px;font-weight:700}
+  .mq-viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .mq-track{display:flex;gap:16px;width:max-content;animation:scroll 34s linear infinite}
+  .mq-track .pill{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--text-navy);background:var(--gray);border:1px solid var(--line);border-radius:999px;padding:10px 20px;white-space:nowrap}
+  .mq-track .pill::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--blue-2),var(--cyan-2));flex:none}
   @keyframes scroll{to{transform:translateX(-50%)}}
   .marquee:hover .mq-track{animation-play-state:paused}
 
-  /* ===== generic section ===== */
-  .sec{padding:90px 0}
-  .sec-tint{background:var(--canvas-2)}
-  .sec-dark{background:var(--forest);color:#e6efe9}
-  .sec-dark .eyebrow{color:var(--lime)}
-  .sec-dark .eyebrow::before{background:var(--lime)}
-  .sec-head{text-align:center;max-width:700px;margin:0 auto 54px}
-  .sec-head h2{font-size:clamp(27px,3.3vw,39px);font-weight:900;margin:16px 0 14px;line-height:1.38}
+  /* ============================================================
+     セクション共通
+     ============================================================ */
+  .sec{padding:clamp(64px,8vw,104px) 0}
+  .sec-gray{background:var(--gray)}
+  .sec-head{max-width:760px;margin:0 auto 56px;text-align:center}
+  .sec-head h2{font-size:clamp(30px,4.2vw,52px);font-weight:900;margin:14px 0 16px;line-height:1.2}
   .sec-head p{color:var(--ink-soft);font-size:16px}
-  .sec-dark .sec-head p{color:#a7c3b6}
+  .sec-head .eyebrow{justify-content:center}
 
-  /* 共感 */
-  .empathy{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
-  .empathy .lead-q{font-size:clamp(22px,2.6vw,31px);font-weight:700;line-height:1.6;font-family:"Zen Kaku Gothic New"}
-  .empathy .lead-q em{font-style:normal;color:var(--green-deep)}
-  .pains{display:flex;flex-direction:column;gap:13px}
-  .pain{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-sm)}
-  .pain .x{flex:none;width:26px;height:26px;border-radius:8px;background:#fbeeea;color:#d4734f;display:grid;place-items:center;font-weight:800;font-size:13px}
-  .pain p{font-size:14.5px;color:var(--ink-soft)}
-  .pain b{color:var(--ink)}
+  /* ============================================================
+     ProblemSection（§3-4 ダーク）
+     ============================================================ */
+  .problem{background:var(--navy);color:#e6efe9;overflow:hidden;isolation:isolate}
+  .problem .grid-lines{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+  .problem-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%;opacity:.55}
+  .problem .plus{position:absolute;z-index:1;color:rgba(46,224,143,.28);font-weight:400;font-size:22px;pointer-events:none}
+  .problem-inner{position:relative;z-index:2}
+  .problem-head{max-width:820px;margin:0 auto 60px;text-align:center}
+  .problem-head .eyebrow{justify-content:center;margin-bottom:16px}
+  .problem-head h2{font-size:clamp(30px,4.6vw,56px);font-weight:900;line-height:1.24;color:#fff}
+  .mark-cyan{position:relative;background:linear-gradient(180deg,transparent 56%,rgba(46,224,143,.34) 56%,rgba(46,224,143,.34) 92%,var(--cyan) 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .glitch{position:relative;display:inline-block}
+  .glitch::after{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:linear-gradient(rgba(46,224,143,.05),rgba(46,224,143,0));mix-blend-mode:screen;animation:scan 4.5s linear infinite;pointer-events:none}
+  @keyframes scan{0%,100%{opacity:0}47%{opacity:0}50%{opacity:.9}53%{opacity:0}}
+  .pblocks{display:flex;flex-direction:column;gap:clamp(40px,5vw,64px);max-width:960px;margin:0 auto}
+  .pblock{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:start}
+  .pblock .pn{font-size:clamp(70px,11vw,130px);font-weight:900;line-height:.85;color:transparent;-webkit-text-stroke:2px rgba(46,224,143,.55);letter-spacing:-.02em}
+  .pblock .plabel{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+  .pblock h3{font-size:clamp(22px,3vw,32px);font-weight:900;color:#fff;line-height:1.4;margin-bottom:12px}
+  .pblock p{font-size:15px;color:#a7c3b6;max-width:40em}
+  @media(max-width:640px){
+    .pblock{grid-template-columns:1fr;gap:6px}
+    .pblock .pn{font-size:64px}
+  }
 
-  /* なぜ手数料収入か — 対比 */
-  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:940px;margin:0 auto}
-  .why-card{border-radius:var(--r);padding:30px 28px;position:relative}
-  .why-card .tg{font-family:"Spline Sans Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}
-  .why-card h3{font-size:21px;margin-bottom:10px;line-height:1.4}
-  .why-card p{font-size:14.5px}
-  .why-bad{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
-  .why-bad .tg{color:#d98b6f}
-  .why-bad p{color:#9db9ac}
-  .why-good{background:linear-gradient(160deg,rgba(46,224,143,.16),rgba(11,143,91,.06));border:1px solid rgba(46,224,143,.4)}
-  .why-good .tg{color:var(--lime)}
-  .why-good p{color:#cfe6da}
-  .why-good h3{color:#fff}
-  .why-bad h3{color:#e6efe9}
-  .why-note{text-align:center;margin-top:30px;font-size:14px;color:#a7c3b6;max-width:680px;margin-left:auto;margin-right:auto}
-  .why-note b{color:var(--lime)}
+  /* ============================================================
+     ParticleDivider（§3-5）
+     ============================================================ */
+  .divider{position:relative;background:var(--navy);min-height:clamp(340px,60vh,560px);display:grid;place-items:center;overflow:hidden;isolation:isolate}
+  .divider-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+  .divider-copy{position:relative;z-index:2;text-align:center;padding:40px var(--space-side)}
+  .divider-copy p{font-size:clamp(22px,3.4vw,40px);font-weight:900;color:#fff;line-height:1.4;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+  .divider-copy p .cy{color:var(--cyan)}
 
-  /* アグリゲーター図解 */
-  .agg{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center}
-  .agg-copy h2{font-size:clamp(25px,3vw,34px);font-weight:900;line-height:1.4;margin:16px 0 16px}
-  .agg-copy p{font-size:15.5px;color:var(--ink-soft);margin-bottom:18px}
-  .agg-list{display:flex;flex-direction:column;gap:14px;margin-top:22px}
-  .agg-li{display:flex;gap:13px;align-items:flex-start}
-  .agg-li .ic{flex:none;width:30px;height:30px;border-radius:9px;background:var(--lime-soft);color:var(--green-deep);display:grid;place-items:center}
-  .agg-li .ic svg{width:16px;height:16px}
-  .agg-li b{font-size:15px;display:block}
-  .agg-li span{font-size:13.5px;color:var(--ink-soft)}
-  /* diagram */
-  .diagram{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:var(--shadow);position:relative}
-  .dg-sources{display:flex;flex-direction:column;gap:10px}
-  .dg-src{display:flex;align-items:center;gap:10px;font-family:"Spline Sans Mono",monospace;font-size:13px;font-weight:600;color:var(--ink-soft);background:var(--canvas-2);border:1px solid var(--line);border-radius:11px;padding:11px 14px}
-  .dg-src .d{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
-  .dg-src .pct{margin-left:auto;color:var(--green-deep);font-weight:700}
-  .dg-hub{margin:18px auto;text-align:center;background:linear-gradient(150deg,var(--green),var(--green-deep));color:#fff;border-radius:16px;padding:18px;box-shadow:0 18px 36px -16px rgba(11,143,91,.7);position:relative}
-  .dg-hub .nm{font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:18px;letter-spacing:-.01em}
-  .dg-hub .ds{font-size:12px;opacity:.9;margin-top:2px}
-  .dg-arrow{text-align:center;color:var(--green);font-size:18px;line-height:1;margin:2px 0}
-  .dg-out{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;text-align:center;background:var(--forest);color:#fff;border-radius:13px;padding:14px;font-weight:700;font-size:14.5px}
-  .dg-out .amt{font-family:"Spline Sans Mono",monospace;color:var(--lime);font-weight:700}
+  /* ============================================================
+     About（§3-6）
+     ============================================================ */
+  .about-head{max-width:960px;margin:0 auto}
+  .about-head .eyebrow{margin-bottom:20px}
+  .about-head h2{font-size:clamp(28px,4vw,50px);font-weight:900;line-height:1.32;color:var(--ink)}
+  .about-head h2 .bl{color:var(--blue)}
+  .about-head p{margin-top:24px;font-size:16.5px;color:var(--ink-soft);max-width:44em}
+  .about-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-stats .cell{padding:32px 24px;border-left:1px solid var(--line)}
+  .about-stats .cell:first-child{border-left:none}
+  .about-stats .num{font-weight:900;font-size:clamp(28px,3.4vw,44px);color:var(--text-navy);line-height:1.05;letter-spacing:-.01em}
+  .about-stats .num .u{font-size:.42em;font-weight:700;color:var(--ink-soft);margin-left:2px}
+  .about-stats .lbl{font-size:13px;color:var(--ink-soft);margin-top:8px}
+  @media(max-width:820px){
+    .about-stats{grid-template-columns:1fr 1fr}
+    .about-stats .cell:nth-child(3){border-left:none}
+    .about-stats .cell:nth-child(3),.about-stats .cell:nth-child(4){border-top:1px solid var(--line)}
+  }
+  @media(max-width:460px){
+    .about-stats{grid-template-columns:1fr}
+    .about-stats .cell{border-left:none;border-top:1px solid var(--line)}
+    .about-stats .cell:first-child{border-top:none}
+  }
 
-  /* 3ステップ */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;overflow:hidden;transition:.25s}
-  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .step .n{font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:14px;color:#fff;width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,var(--green),var(--green-deep));display:grid;place-items:center;margin-bottom:18px}
-  .step h3{font-size:19px;margin-bottom:10px}
-  .step p{font-size:14.5px;color:var(--ink-soft)}
-  .step .ghost{position:absolute;right:-6px;top:-22px;font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:88px;color:var(--canvas-2);z-index:0;line-height:1}
-  .step>*{position:relative;z-index:1}
+  /* ============================================================
+     Services / 料金（§3-7）
+     ============================================================ */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1060px;margin:0 auto}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;position:relative;transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
+  .plan:hover{transform:translateY(-3px);border-color:rgba(11,143,91,.35);box-shadow:var(--shadow-hover)}
+  .plan.feat{border:1.5px solid var(--blue);box-shadow:var(--shadow)}
+  .plan.feat::before{content:"人気";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--blue-2),var(--blue));color:#fff;font-size:12px;font-weight:700;padding:6px 18px;border-radius:999px}
+  .plan .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--blue);background:rgba(11,143,91,.08);border-radius:999px;padding:5px 14px;letter-spacing:.04em}
+  .plan .pmin{margin:16px 0 4px}
+  .plan .pmin .num{font-weight:900;font-size:34px;color:var(--ink);letter-spacing:-.01em}
+  .plan .pmin small{font-size:15px;color:var(--ink-soft);font-weight:700}
+  .plan .fee{font-size:13.5px;color:var(--ink-soft);margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .plan .fee b{color:var(--ink);font-size:16px}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+  .plan li{font-size:14px;display:flex;gap:9px;color:var(--ink-soft);align-items:flex-start}
+  .plan li svg{width:17px;height:17px;color:var(--blue);flex:none;margin-top:3px}
+  .plan .btn{width:100%}
+  .plan .more{display:block;text-align:center;margin-top:14px;font-size:13px;font-weight:700;color:var(--blue)}
+  .plan-foot{text-align:center;margin-top:26px;font-size:13.5px;color:var(--ink-soft)}
+  @media(max-width:860px){.plans{grid-template-columns:1fr;max-width:440px}}
 
-  /* ご利用の流れ（make風シナリオ図・アニメ強化） */
-  .scn{position:relative;max-width:920px;margin:36px auto 0;aspect-ratio:1000/420;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);
+  /* 比較表 */
+  .compare{max-width:900px;margin:clamp(48px,6vw,72px) auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .cmp-cap{text-align:center;font-weight:900;font-size:clamp(20px,2.6vw,26px);color:var(--ink)}
+  .cmp-row{display:grid;grid-template-columns:1.4fr 1fr 1fr}
+  .cmp-row+.cmp-row{border-top:1px solid var(--line)}
+  .cmp-row>div{padding:17px 20px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .cmp-row .lbl{color:var(--ink-soft);font-weight:700}
+  .cmp-head>div{font-weight:700;font-size:14.5px;background:var(--gray)}
+  .cmp-head .us{background:linear-gradient(135deg,rgba(11,143,91,.1),rgba(46,224,143,.18));color:var(--blue)}
+  .cmp-row .us{font-weight:700;color:var(--ink)}
+  .cmp-row .us svg{width:15px;height:15px;color:var(--blue);flex:none}
+  .cmp-row .them{color:var(--ink-faint)}
+  .cmp-row .them::before{content:"–";color:#c9ccba}
+  @media(max-width:560px){
+    .cmp-row{grid-template-columns:1.2fr .9fr .9fr}
+    .cmp-row>div{padding:13px 11px;font-size:12.5px}
+  }
+
+  /* ============================================================
+     ListDB / プール選定エンジン（§3-8）
+     ============================================================ */
+  .engine{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;max-width:1120px;margin:0 auto}
+  .engine-copy .eyebrow{margin-bottom:18px}
+  .engine-copy h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.32;color:var(--ink)}
+  .engine-copy p{margin-top:18px;font-size:15.5px;color:var(--ink-soft)}
+  .engine-stats{display:flex;gap:40px;margin-top:32px;flex-wrap:wrap}
+  .engine-stats .es .num{font-weight:900;font-size:clamp(30px,3.6vw,44px);color:var(--text-navy);line-height:1;letter-spacing:-.01em}
+  .engine-stats .es .num .u{font-size:.4em;font-weight:700;color:var(--ink-soft);margin-left:2px}
+  .engine-stats .es .lbl{font-size:13px;color:var(--ink-soft);margin-top:6px}
+  /* レーダー／オービット可視化（プール選定エンジン）
+     ── 円形のレーダーで「数百のプールを走査し、条件に合う場所を確定する」を表現 ── */
+  .radar{position:relative}
+  .radar.rv{transform:translateY(24px) scale(.93)}   /* 既存.rvを流用：フェード＋スケールイン */
+  .radar.rv.in{transform:none}
+  .radar-stage{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:1/1;container-type:size}
+  /* 同心の軌道リング（破線・ごくゆっくり回転） */
+  .radar-ring{position:absolute;top:50%;left:50%;border-radius:50%;transform:translate(-50%,-50%)}
+  .radar-ring.r1{width:40cqmin;height:40cqmin;border:1.5px dashed rgba(11,143,91,.24);animation:radarSpin 44s linear infinite}
+  .radar-ring.r2{width:60cqmin;height:60cqmin;border:1.5px dashed rgba(11,143,91,.18);animation:radarSpin 66s linear infinite reverse}
+  .radar-ring.r3{width:80cqmin;height:80cqmin;border:1.5px dashed rgba(11,143,91,.13);animation:radarSpin 54s linear infinite}
+  @keyframes radarSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  /* レーダースイープ（円錐グラデのビーム／1周7秒） */
+  .radar-sweep{position:absolute;top:50%;left:50%;width:84cqmin;height:84cqmin;border-radius:50%;z-index:1;transform:translate(-50%,-50%);
+    background:conic-gradient(from 0deg,rgba(46,224,143,.30) 0deg,rgba(46,224,143,.08) 26deg,rgba(46,224,143,0) 52deg,rgba(46,224,143,0) 360deg);
+    animation:radarSweep 7s linear infinite}
+  @keyframes radarSweep{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  /* 選定の結線（中心コア→確定ノード・ビーム周期に同期） */
+  .radar-links{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible;pointer-events:none}
+  .radar-links line{stroke:var(--blue);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 2px rgba(46,224,143,.7))}
+  .radar-links .lk1{animation:radarLink1 7s linear infinite}
+  .radar-links .lk2{animation:radarLink2 7s linear infinite}
+  .radar-links .lk3{animation:radarLink3 7s linear infinite}
+  @keyframes radarLink1{0%,5%{opacity:0;stroke-dashoffset:1}12%{opacity:1;stroke-dashoffset:0}90%{opacity:1;stroke-dashoffset:0}97%,100%{opacity:0;stroke-dashoffset:0}}
+  @keyframes radarLink2{0%,36%{opacity:0;stroke-dashoffset:1}44%{opacity:1;stroke-dashoffset:0}90%{opacity:1;stroke-dashoffset:0}97%,100%{opacity:0;stroke-dashoffset:0}}
+  @keyframes radarLink3{0%,58%{opacity:0;stroke-dashoffset:1}67%{opacity:1;stroke-dashoffset:0}90%{opacity:1;stroke-dashoffset:0}97%,100%{opacity:0;stroke-dashoffset:0}}
+  /* エンジンコア（同心円＋中心コアドット・脈動） */
+  .radar-core{position:absolute;top:50%;left:50%;width:15cqmin;height:15cqmin;z-index:3;transform:translate(-50%,-50%);border-radius:50%;
+    display:grid;place-items:center;background:var(--blue-grad);animation:radarPulse 3.2s ease-in-out infinite}
+  .radar-core::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(46,224,143,.5);animation:radarCoreRing 3.2s ease-in-out infinite}
+  .radar-core-dot{width:34%;height:34%;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px 1px rgba(46,224,143,.9)}
+  @keyframes radarPulse{0%,100%{box-shadow:0 0 0 5px rgba(46,224,143,.08),0 0 22px -4px rgba(46,224,143,.45),inset 0 2px 6px rgba(255,255,255,.25)}50%{box-shadow:0 0 0 10px rgba(46,224,143,.03),0 0 34px 0 rgba(46,224,143,.6),inset 0 2px 6px rgba(255,255,255,.25)}}
+  @keyframes radarCoreRing{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.4);opacity:0}}
+  /* プール候補ノード（座標はinlineのleft/topで指定・--angで演出タイミング） */
+  .rnode{position:absolute;z-index:4;transform:translate(-50%,-50%)}
+  .rnode-in{position:relative;display:block;animation:radarFloat 5s ease-in-out infinite;animation-delay:calc(var(--ang)*-.013s)}
+  .rnode-dot{display:block;width:11px;height:11px;border-radius:50%;margin:0 auto;background:#fff;border:1.5px solid rgba(11,143,91,.45);
+    animation:radarBlink 7s linear infinite;animation-delay:calc((var(--ang)/360 - 1)*7s)}
+  .rnode-lb{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-size:11.5px;font-weight:700;color:var(--ink-soft);text-shadow:0 1px 2px rgba(250,249,243,.9)}
+  .rnode.up .rnode-lb{top:auto;bottom:calc(100% + 6px)}
+  @keyframes radarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  /* ビーム通過タイミングで明滅（--angに応じた遅延で近似） */
+  @keyframes radarBlink{0%{border-color:var(--cyan);box-shadow:0 0 10px 2px rgba(46,224,143,.85)}14%,100%{border-color:rgba(11,143,91,.45);box-shadow:0 0 0 0 rgba(46,224,143,0)}}
+  /* 確定ノード（Ethereum・ステーブルペア・レンジ集中＝ライムに確定→周期末に解除） */
+  .rnode.sel .rnode-dot{width:13px;height:13px}
+  .rnode.sel .rnode-lb{color:var(--blue)}
+  .rnode.sel.s1 .rnode-dot{animation:radarSel1 7s linear infinite}
+  .rnode.sel.s2 .rnode-dot{animation:radarSel2 7s linear infinite}
+  .rnode.sel.s3 .rnode-dot{animation:radarSel3 7s linear infinite}
+  @keyframes radarSel1{0%,4%{background:#fff;border-color:rgba(11,143,91,.45);box-shadow:none}8%,90%{background:var(--cyan);border-color:var(--cyan-2);box-shadow:0 0 12px 2px rgba(46,224,143,.9)}97%,100%{background:#fff;border-color:rgba(11,143,91,.45);box-shadow:none}}
+  @keyframes radarSel2{0%,36%{background:#fff;border-color:rgba(11,143,91,.45);box-shadow:none}41%,90%{background:var(--cyan);border-color:var(--cyan-2);box-shadow:0 0 12px 2px rgba(46,224,143,.9)}97%,100%{background:#fff;border-color:rgba(11,143,91,.45);box-shadow:none}}
+  @keyframes radarSel3{0%,58%{background:#fff;border-color:rgba(11,143,91,.45);box-shadow:none}64%,90%{background:var(--cyan);border-color:var(--cyan-2);box-shadow:0 0 12px 2px rgba(46,224,143,.9)}97%,100%{background:#fff;border-color:rgba(11,143,91,.45);box-shadow:none}}
+  .radar-note{margin-top:18px;text-align:center;font-size:11.5px;color:var(--ink-faint)}
+  @media(max-width:520px){
+    .rnode:not(.sel) .rnode-lb{display:none}
+    .rnode.sel .rnode-lb{font-size:11px}
+  }
+  .mock-note{margin-top:22px;font-size:11.5px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:14px}
+  @media(max-width:860px){.engine{grid-template-columns:1fr;gap:40px}}
+
+  /* ============================================================
+     出金について
+     ============================================================ */
+  .wd-layout{display:grid;grid-template-columns:1fr;gap:44px;max-width:1120px;margin:0 auto;align-items:start}
+  @media(min-width:921px){.wd-layout{grid-template-columns:1fr 1.08fr;gap:60px;align-items:center}}
+
+  /* 左：見出し＋フィーチャーリスト */
+  .wd-left .sec-head{max-width:none;margin:0 0 34px;text-align:left}
+  .wd-left .sec-head .eyebrow{justify-content:flex-start}
+  .wd-left .sec-head h2{font-size:clamp(28px,3.6vw,44px)}
+  .wd-feat{list-style:none;display:flex;flex-direction:column;gap:26px}
+  .wd-fi{display:flex;gap:18px;align-items:flex-start}
+  .wd-orb{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 33% 27%, rgba(46,224,143,.30) 0%, var(--navy) 48%, var(--navy-2) 100%);
+    box-shadow:0 14px 26px -12px rgba(6,19,9,.6), 0 0 22px -8px rgba(46,224,143,.5), inset 0 2px 6px rgba(255,255,255,.12), inset 0 -6px 12px rgba(0,0,0,.3)}
+  .wd-orb::after{content:"";position:absolute;top:8px;left:13px;width:18px;height:11px;border-radius:50%;background:rgba(255,255,255,.3);filter:blur(3px);transform:rotate(-20deg)}
+  .wd-orb svg{width:27px;height:27px;position:relative;z-index:1;color:var(--cyan)}
+  .wd-orb svg *{stroke-dasharray:1;stroke-dashoffset:1}
+  .wd-fi.in .wd-orb svg *{animation:wdDraw 1s var(--ease) forwards}
+  .wd-fi:nth-child(1) .wd-orb svg *{animation-delay:.15s}
+  .wd-fi:nth-child(2) .wd-orb svg *{animation-delay:.4s}
+  .wd-fi:nth-child(3) .wd-orb svg *{animation-delay:.65s}
+  @keyframes wdDraw{to{stroke-dashoffset:0}}
+  .wd-ft h3{font-size:16.5px;font-weight:900;line-height:1.55;color:var(--ink);margin-bottom:7px}
+  .wd-ft p{font-size:14px;color:var(--ink-soft)}
+
+  /* 右：出金コンソール（ダーク） */
+  .wd-console{background:linear-gradient(165deg,var(--navy),var(--navy-2));border:1px solid rgba(46,224,143,.16);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(6,19,9,.7),0 0 46px -22px rgba(46,224,143,.28)}
+  .wd-bar{display:flex;align-items:center;gap:9px;padding:14px 18px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.07)}
+  .wd-bar .dots{display:flex;gap:6px}
+  .wd-bar .dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .wd-bar .dots i:nth-child(1){background:#ff5f57}
+  .wd-bar .dots i:nth-child(2){background:#febc2e}
+  .wd-bar .dots i:nth-child(3){background:#28c840}
+  .wd-bar .wd-bt{font-size:13px;font-weight:700;color:#c6d6cc;margin-left:6px}
+  .wd-cbody{padding:26px 24px}
+
+  /* ステップ進行アニメーション（CSS keyframes・5秒ループ） */
+  .wd-steps{position:relative;padding:6px 0 4px}
+  .wd-track{position:absolute;left:30px;right:30px;top:32px;height:2px;background:rgba(255,255,255,.12);border-radius:2px}
+  .wd-fill{position:absolute;left:0;top:0;height:100%;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--cyan-2),var(--cyan));animation:wdFill 5s linear infinite}
+  .wd-dot{position:absolute;top:0;left:100%;width:10px;height:10px;border-radius:50%;background:var(--cyan);transform:translate(-50%,-50%);opacity:0;box-shadow:0 0 12px 2px rgba(46,224,143,.85);animation:wdDot 5s linear infinite}
+  .wd-nodes{position:relative;display:flex;justify-content:space-between}
+  .wd-step{display:flex;flex-direction:column;align-items:center;gap:11px;width:60px}
+  .wd-ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid transparent;background:var(--cyan);color:var(--navy-2);box-shadow:0 0 18px -4px rgba(46,224,143,.7)}
+  .wd-ring svg{width:22px;height:22px}
+  .wd-slb{font-size:12.5px;font-weight:700;color:#a7c3b6}
+  .wd-nodes .wd-step:nth-child(1) .wd-ring{animation:wdRing1 5s linear infinite}
+  .wd-nodes .wd-step:nth-child(2) .wd-ring{animation:wdRing2 5s linear infinite}
+  .wd-nodes .wd-step:nth-child(3) .wd-ring{animation:wdRing3 5s linear infinite}
+  @keyframes wdFill{
+    0%,8%{width:0}
+    40%{width:50%}
+    72%,88%{width:100%;opacity:1}
+    95%{width:100%;opacity:0}
+    96%{width:0;opacity:0}
+    100%{width:0;opacity:1}
+  }
+  @keyframes wdDot{
+    0%{left:0;opacity:0}
+    6%{left:0;opacity:1}
+    40%{left:50%}
+    72%,86%{left:100%;opacity:1}
+    94%{opacity:0}
+    100%{left:0;opacity:0}
+  }
+  @keyframes wdRing1{
+    0%,6%{background:rgba(46,224,143,.05);border-color:rgba(255,255,255,.18);color:transparent;box-shadow:none}
+    11%,88%{background:var(--cyan);border-color:transparent;color:var(--navy-2);box-shadow:0 0 18px -4px rgba(46,224,143,.7)}
+    96%,100%{background:rgba(46,224,143,.05);border-color:rgba(255,255,255,.18);color:transparent;box-shadow:none}
+  }
+  @keyframes wdRing2{
+    0%,40%{background:rgba(46,224,143,.05);border-color:rgba(255,255,255,.18);color:transparent;box-shadow:none}
+    45%,88%{background:var(--cyan);border-color:transparent;color:var(--navy-2);box-shadow:0 0 18px -4px rgba(46,224,143,.7)}
+    96%,100%{background:rgba(46,224,143,.05);border-color:rgba(255,255,255,.18);color:transparent;box-shadow:none}
+  }
+  @keyframes wdRing3{
+    0%,72%{background:rgba(46,224,143,.05);border-color:rgba(255,255,255,.18);color:transparent;box-shadow:none}
+    76%,88%{background:var(--cyan);border-color:transparent;color:var(--navy-2);box-shadow:0 0 18px -4px rgba(46,224,143,.7)}
+    96%,100%{background:rgba(46,224,143,.05);border-color:rgba(255,255,255,.18);color:transparent;box-shadow:none}
+  }
+
+  /* 出金ログのライブフィード */
+  .wd-fh{font-size:14px;font-weight:900;color:#fff;margin-top:30px}
+  .wd-fsub{font-size:12px;color:#8fb6a4;margin-top:3px}
+  .wd-feed{margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .wd-row{display:flex;align-items:center;gap:11px;font-size:13px;color:#e6efe9;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:11px 14px;opacity:0;transform:translateX(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .wd-row .ck{flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--cyan-2));color:var(--navy-2);display:grid;place-items:center;transform:scale(0);transition:transform .5s cubic-bezier(.34,1.6,.5,1)}
+  .wd-row .ck svg{width:13px;height:13px}
+  .wd-row .amt{margin-left:auto;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+  .wd-feed.in .wd-row{opacity:1;transform:none}
+  .wd-feed.in .wd-row .ck{transform:scale(1)}
+  .wd-feed.in .wd-row:nth-child(1){transition-delay:.1s}
+  .wd-feed.in .wd-row:nth-child(2){transition-delay:.6s}
+  .wd-feed.in .wd-row:nth-child(3){transition-delay:1.1s}
+  .wd-feed.in .wd-row:nth-child(4){transition-delay:1.6s}
+  .wd-feed.in .wd-row:nth-child(1) .ck{transition-delay:.3s}
+  .wd-feed.in .wd-row:nth-child(2) .ck{transition-delay:.8s}
+  .wd-feed.in .wd-row:nth-child(3) .ck{transition-delay:1.3s}
+  .wd-feed.in .wd-row:nth-child(4) .ck{transition-delay:1.8s}
+  .wd-cbody .mock-note{color:#8fb6a4;border-top-color:rgba(255,255,255,.1)}
+  .wd-foot{text-align:center;max-width:800px;margin:40px auto 0;font-size:12.5px;color:var(--ink-faint);line-height:1.7}
+
+  /* ============================================================
+     リスク開示（ダーク・番号ブロック）
+     ============================================================ */
+  .risk{background:var(--navy);color:#e6efe9}
+  .risk .sec-head h2{color:#fff}
+  .risk .sec-head p{color:#a7c3b6}
+  .risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:0 auto}
+  .risk-item{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:rgba(255,255,255,.04);border:1px solid rgba(46,224,143,.16);border-radius:16px;padding:26px 28px}
+  .risk-item .rn{font-size:38px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(46,224,143,.5);line-height:1}
+  .risk-item h3{font-size:16px;font-weight:900;color:var(--cyan);margin-bottom:8px}
+  .risk-item p{font-size:14px;color:#a7c3b6}
+  @media(max-width:760px){.risk-grid{grid-template-columns:1fr}}
+
+  /* ============================================================
+     ご利用の流れ（Flow・make風シナリオ図・ダーク）
+     ============================================================ */
+  .how{background:var(--navy);color:#e6efe9}
+  .how .sec-head h2{color:#fff}
+  .how .sec-head p{color:#a7c3b6}
+  .scn{position:relative;max-width:920px;margin:0 auto;aspect-ratio:1000/420;border-radius:24px;overflow:hidden;
     background:
       radial-gradient(460px 320px at 50% 44%, rgba(46,224,143,.16), transparent 70%),
-      radial-gradient(circle,rgba(11,143,91,.10) 1px,transparent 1.4px) 0 0/24px 24px,
-      linear-gradient(160deg,#ffffff,var(--canvas-2))}
+      radial-gradient(circle, rgba(255,255,255,.05) 1px, transparent 1.4px) 0 0/24px 24px}
   .scn .conn{position:absolute;inset:0;width:100%;height:100%}
-  .scn .conn .line{fill:none;stroke:var(--green);stroke-width:2;stroke-opacity:.20;stroke-linecap:round}
-  .scn .conn .flow{fill:none;stroke:var(--lime);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:5 17;animation:scnDash 1.1s linear infinite}
+  .scn .conn .line{fill:none;stroke:var(--cyan);stroke-width:2;stroke-opacity:.30;stroke-linecap:round}
+  .scn .conn .flow{fill:none;stroke:var(--cyan);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:5 17;animation:scnDash 1.1s linear infinite}
   @keyframes scnDash{to{stroke-dashoffset:-22}}
-  .scn .conn .dot{fill:var(--lime)}
+  .scn .conn .dot{fill:var(--cyan)}
   .nd{position:absolute;transform:translate(-50%,-50%);z-index:2}
   .nd-float{display:block;animation:scnFloat 4.5s ease-in-out infinite}
   .nd:nth-child(3) .nd-float{animation-delay:.6s}
@@ -215,367 +499,379 @@
   .nd:nth-child(6) .nd-float{animation-delay:2.4s}
   @keyframes scnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   .nd-ic{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;opacity:0;
-    background:radial-gradient(circle at 33% 27%, #6fe9b3 0%, var(--green) 45%, var(--green-deep) 100%);
-    box-shadow:0 16px 30px -10px rgba(11,143,91,.55), inset 0 2px 7px rgba(255,255,255,.5), inset 0 -7px 13px rgba(0,0,0,.14)}
-  .nd-ic::after{content:"";position:absolute;top:9px;left:16px;width:22px;height:13px;border-radius:50%;background:rgba(255,255,255,.6);filter:blur(3px);transform:rotate(-20deg)}
+    background:radial-gradient(circle at 33% 27%, rgba(46,224,143,.28) 0%, var(--navy) 46%, var(--navy-2) 100%);
+    box-shadow:0 16px 30px -10px rgba(6,19,9,.6), 0 0 26px -6px rgba(46,224,143,.55), inset 0 2px 7px rgba(255,255,255,.12), inset 0 -7px 13px rgba(0,0,0,.3)}
+  .nd-ic::after{content:"";position:absolute;top:9px;left:16px;width:22px;height:13px;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(3px);transform:rotate(-20deg)}
   .nd-ic svg{width:31px;height:31px;position:relative;z-index:1}
-  .scn.in .nd-ic{animation:scnPop .6s cubic-bezier(.2,1.45,.45,1) forwards}
+  .scn.in .nd-ic{animation:scnPop .6s var(--ease) forwards}
   .scn.in .nd:nth-child(2) .nd-ic{animation-delay:0s}
   .scn.in .nd:nth-child(3) .nd-ic{animation-delay:.13s}
   .scn.in .nd:nth-child(4) .nd-ic{animation-delay:.26s}
   .scn.in .nd:nth-child(5) .nd-ic{animation-delay:.39s}
   .scn.in .nd:nth-child(6) .nd-ic{animation-delay:.52s}
-  @keyframes scnPop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.14)}100%{opacity:1;transform:scale(1)}}
-  .nd-lb{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap;font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-size:14px;font-weight:700;color:var(--ink)}
-  @media(prefers-reduced-motion:reduce){.scn .nd-ic{opacity:1!important;animation:none!important}}
+  @keyframes scnPop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+  .nd-lb{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;color:#e6efe9}
   /* モバイル：縦チェーン */
   .scn-m{display:none}
-  @media(max-width:760px){
+  @media(max-width:920px){
     .scn{display:none}
-    .scn-m{display:block;max-width:310px;margin:28px auto 0;position:relative}
-    .scn-m::before{content:"";position:absolute;left:33px;top:26px;bottom:26px;width:2px;background:var(--green);opacity:.28}
+    .scn-m{display:block;max-width:310px;margin:0 auto;position:relative}
+    .scn-m::before{content:"";position:absolute;left:33px;top:26px;bottom:26px;width:2px;background:var(--cyan);opacity:.4}
     .scn-mi{display:flex;align-items:center;gap:16px;padding:9px 0;position:relative}
     .scn-mi .ic{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;z-index:1;position:relative;
-      background:radial-gradient(circle at 33% 27%, #6fe9b3 0%, var(--green) 45%, var(--green-deep) 100%);
-      box-shadow:0 14px 26px -10px rgba(11,143,91,.5), inset 0 2px 6px rgba(255,255,255,.5), inset 0 -6px 12px rgba(0,0,0,.14)}
-    .scn-mi .ic::after{content:"";position:absolute;top:9px;left:15px;width:20px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(3px);transform:rotate(-20deg)}
+      background:radial-gradient(circle at 33% 27%, rgba(46,224,143,.28) 0%, var(--navy) 46%, var(--navy-2) 100%);
+      box-shadow:0 14px 26px -10px rgba(6,19,9,.55), 0 0 22px -6px rgba(46,224,143,.5), inset 0 2px 6px rgba(255,255,255,.12), inset 0 -6px 12px rgba(0,0,0,.3)}
+    .scn-mi .ic::after{content:"";position:absolute;top:9px;left:15px;width:20px;height:12px;border-radius:50%;background:rgba(255,255,255,.32);filter:blur(3px);transform:rotate(-20deg)}
     .scn-mi .ic svg{width:28px;height:28px;position:relative;z-index:1}
-    .scn-mi b{font-size:15px;color:var(--ink)}
+    .scn-mi b{font-size:15px;color:#e6efe9;font-weight:700}
+    .scn-mtxt{display:flex;flex-direction:column;gap:3px}
+    .scn-md{font-size:12px;color:#a7c3b6;font-weight:400;line-height:1.55}
   }
+  /* PC：ステップ説明グリッド（シナリオ図の下・モバイル非表示） */
+  .how-steps{display:grid;grid-template-columns:repeat(5,1fr);max-width:920px;margin:clamp(32px,4vw,52px) auto 0;border-top:1px solid rgba(255,255,255,.1)}
+  .how-steps .hs{padding:24px 18px 6px;border-left:1px solid rgba(255,255,255,.1)}
+  .how-steps .hs:first-child{border-left:none}
+  .how-steps .hn{font-size:13px;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums;letter-spacing:.08em;line-height:1}
+  .how-steps .hs h3{font-size:15.5px;font-weight:900;color:#fff;margin:10px 0 8px;line-height:1.4}
+  .how-steps .hs p{font-size:13px;color:#a7c3b6;line-height:1.7}
+  @media(max-width:920px){.how-steps{display:none}}
 
-  /* ご利用の流れ：動画帯に合わせてダーク化 */
-  #how{background:#06140f;padding-top:0;padding-bottom:40px}
-  #how .scn{margin-top:0;border:none;box-shadow:none;background:
-    radial-gradient(460px 320px at 50% 44%, rgba(46,224,143,.16), transparent 70%),
-    radial-gradient(circle, rgba(255,255,255,.05) 1px, transparent 1.4px) 0 0/24px 24px}
-  #how .scn-m{margin-top:0}
-  #how .scn .conn .line{stroke-opacity:.30}
-  #how .nd-lb{color:#e6efe9}
-  #how .scn-m::before{opacity:.4}
-  #how .scn-mi b{color:#e6efe9}
-
-  /* 動画バンド（背景と同化・全幅ダーク） */
-  .vband{position:relative;overflow:hidden;background:#06140f}
-  .vstage{position:relative;width:100%;height:clamp(300px,44vw,560px);background:radial-gradient(115% 130% at 50% 44%, #11362444 0%, #06140f 68%)}
-  .vstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;
-    -webkit-mask-image:radial-gradient(ellipse 82% 80% at 50% 50%, #000 42%, transparent 100%);
-    mask-image:radial-gradient(ellipse 82% 80% at 50% 50%, #000 42%, transparent 100%)}
-  .vstage-title{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:0 24px;pointer-events:none}
-  .vstage-title::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 64% 56% at 50% 50%, rgba(4,14,8,.66), rgba(4,14,8,.24) 60%, transparent 82%)}
-  .vstage-title .vt-eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:"Spline Sans Mono",monospace;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);text-shadow:0 1px 10px rgba(0,0,0,.6)}
-  .vstage-title .vt-eyebrow::before{content:"";width:18px;height:1.5px;background:var(--lime)}
-  .vstage-title h2{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;color:#fff;font-size:clamp(23px,3.4vw,40px);line-height:1.42;text-shadow:0 2px 22px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.65)}
-  .vstage-title p{max-width:560px;font-size:14.5px;line-height:1.75;color:#dbe7df;text-shadow:0 1px 12px rgba(0,0,0,.65)}
-
-  /* 実績 */
-  .proof{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm)}
-  .panel h3{font-size:17px;margin-bottom:4px}
-  .panel .sub{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px}
-  .report-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .report-row:last-child{border:none}
-  .report-row .v{font-family:"Spline Sans Mono",monospace;font-weight:600}
-  .report-row .v.plus{color:var(--green-deep)}
-  .log{display:flex;flex-direction:column;gap:11px}
-  .log-item{display:flex;gap:12px;align-items:center;font-size:13.5px;background:var(--canvas-2);border-radius:11px;padding:11px 14px}
-  .log-item .ck{flex:none;width:22px;height:22px;border-radius:50%;background:var(--lime-soft);color:var(--green-deep);display:grid;place-items:center;font-weight:800;font-size:12px}
-  .log-item .amt{margin-left:auto;font-family:"Spline Sans Mono",monospace;font-weight:600;color:var(--ink)}
-  .wd-note{margin-top:16px;font-size:13px;color:var(--ink-soft);background:var(--lime-soft);border:1px solid #cbe9d8;border-radius:11px;padding:13px 15px;line-height:1.7}
-  .wd-note b{color:var(--green-deep)}
-  /* 出金について（セクション） */
-  .wd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .wd-card2{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;box-shadow:var(--shadow-sm);transition:.25s}
-  .wd-card2:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .wd-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--lime-soft);color:var(--green-deep);margin-bottom:16px}
-  .wd-ic svg{width:24px;height:24px}
-  .wd-card2 h3{font-size:17px;margin-bottom:10px;line-height:1.5}
-  .wd-card2 p{font-size:14px;color:var(--ink-soft)}
-  .wd-foot{text-align:center;max-width:760px;margin:32px auto 0;font-size:12.5px;color:var(--ink-faint);line-height:1.7}
-  @media(max-width:920px){.wd-grid{grid-template-columns:1fr}}
-
-  /* 料金 */
-  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-  .plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;position:relative;transition:.25s}
-  .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .plan.feat{border:1.5px solid var(--green);box-shadow:var(--shadow)}
-  .plan.feat::before{content:"人気";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--green),var(--green-deep));color:#fff;font-size:12px;font-weight:700;padding:5px 16px;border-radius:999px}
-  .plan .pname{font-family:"Spline Sans Mono",monospace;font-size:13px;font-weight:600;color:var(--green-deep);letter-spacing:.05em;text-transform:uppercase}
-  .plan .pmin{margin:14px 0 4px}
-  .plan .pmin .num{font-family:"Spline Sans Mono",monospace;font-weight:700;font-size:33px}
-  .plan .pmin small{font-size:14px;color:var(--ink-soft)}
-  .plan .fee{font-size:13px;color:var(--ink-soft);margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-  .plan .fee b{font-family:"Spline Sans Mono",monospace;color:var(--ink);font-size:16px}
-  .plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:22px}
-  .plan li{font-size:14px;display:flex;gap:9px;color:var(--ink-soft)}
-  .plan li::before{content:"✓";color:var(--green);font-weight:800}
-  .plan .btn{width:100%}
-  .btn-green{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#fff}
-  .btn-green:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(11,143,91,.6)}
-  .plan-foot{text-align:center;margin-top:22px;font-size:13px;color:var(--ink-soft)}
-
-  /* 比較表 */
-  .compare{max-width:880px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
-  .cmp-row{display:grid;grid-template-columns:1.4fr 1fr 1fr}
-  .cmp-row+.cmp-row{border-top:1px solid var(--line)}
-  .cmp-row>div{padding:17px 20px;font-size:14px;display:flex;align-items:center;gap:8px}
-  .cmp-row .lbl{color:var(--ink-soft);font-weight:600}
-  .cmp-head>div{font-weight:700;font-size:14.5px;background:var(--canvas-2)}
-  .cmp-head .us{background:linear-gradient(135deg,rgba(11,143,91,.12),rgba(46,224,143,.16));color:var(--green-deep)}
-  .cmp-row .us{font-weight:600;color:var(--ink)}
-  .cmp-row .us::before{content:"●";color:var(--green);font-size:10px}
-  .cmp-row .them{color:#9aa18d}
-  .cmp-row .them::before{content:"–";color:#c9ccba}
-
-  /* リスク開示 */
-  .risk{background:#fbf8ef;border-top:1px solid #ece2c8;border-bottom:1px solid #ece2c8}
-  .risk .sec-head h2{color:#7e6420}
-  .risk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:900px;margin:0 auto}
-  .risk-item{display:flex;gap:14px;background:var(--card);border:1px solid #ece2c8;border-radius:14px;padding:20px}
-  .risk-item .ic{flex:none;width:30px;height:30px;border-radius:9px;background:#f6eed6;color:var(--gold);display:grid;place-items:center}
-  .risk-item .ic svg{width:17px;height:17px}
-  .risk-item p{font-size:14px;color:var(--ink-soft)}
-  .risk-item b{color:var(--ink)}
-
-  /* FAQ */
-  .faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-  details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
-  details[open]{box-shadow:var(--shadow-sm);border-color:#cfe3d6}
-  summary{padding:20px 24px;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  /* ============================================================
+     FAQ
+     ============================================================ */
+  .faq{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
+  details[open]{box-shadow:var(--shadow-sm);border-color:rgba(11,143,91,.3)}
+  summary{padding:20px 24px;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink)}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:"Spline Sans Mono",monospace;font-weight:600;font-size:22px;color:var(--green);transition:.2s}
+  summary::after{content:"+";font-weight:700;font-size:24px;color:var(--blue);transition:.25s;line-height:1}
   details[open] summary::after{transform:rotate(45deg)}
   details p{padding:0 24px 22px;font-size:14.5px;color:var(--ink-soft)}
 
-  /* CTA */
-  .cta{padding:96px 0;background:
-    radial-gradient(640px 380px at 82% 0%,rgba(46,224,143,.22),transparent 60%),
-    radial-gradient(520px 420px at 8% 110%,rgba(11,143,91,.3),transparent 60%),
-    var(--forest-2);
-    color:#fff;text-align:center;position:relative;overflow:hidden}
-  .cta h2{font-size:clamp(28px,3.7vw,43px);font-weight:900;margin-bottom:16px;position:relative;z-index:1;line-height:1.35}
-  .cta p{font-size:17px;color:#bcd6c9;margin-bottom:30px;position:relative;z-index:1}
-  .cta .btn-line{font-size:17px;padding:17px 38px;position:relative;z-index:1}
-  .cta .mini{margin-top:18px;font-size:13px;color:#8fb6a4;position:relative;z-index:1}
+  /* ============================================================
+     最終CTA
+     ============================================================ */
+  .cta{position:relative;background:var(--blue-grad);color:#fff;text-align:center;overflow:hidden;isolation:isolate;padding:clamp(72px,10vw,120px) 0}
+  .cta-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
+  .cta-inner{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 var(--space-side)}
+  .cta h2{font-size:clamp(28px,4.4vw,52px);font-weight:900;margin-bottom:18px;line-height:1.25;text-shadow:0 4px 24px rgba(10,20,80,.35)}
+  .cta p{font-size:17px;color:#e6efe9;margin-bottom:32px}
+  .cta .btn{font-size:17px;padding:18px 40px}
+  .cta .mini{margin-top:20px;font-size:13px;color:#c6d6cc}
 
-  /* Footer */
-  footer{background:var(--forest-2);color:#8aa89a;padding:62px 0 30px;font-size:13.5px}
-  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-bottom:36px;border-bottom:1px solid #143022}
-  .foot-top .logo{color:#fff;margin-bottom:14px}
-  .foot-brand p{max-width:290px;line-height:1.7}
-  .foot-col b{color:#fff;font-size:13px;display:block;margin-bottom:14px;letter-spacing:.04em}
-  .foot-col a{display:block;margin-bottom:9px;color:#8aa89a}
-  .foot-col a:hover{color:var(--lime)}
-  .foot-legal{padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:#6f8a7c;line-height:1.7}
-  .foot-disc{max-width:780px}
+  /* ============================================================
+     Footer
+     ============================================================ */
+  footer{background:var(--navy);color:#8fb6a4;padding:64px 0 32px;font-size:13.5px}
+  .foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .foot-brand .logo{color:#fff;margin-bottom:16px}
+  .foot-brand p{max-width:300px;line-height:1.7}
+  .foot-brand .company{margin-top:16px;font-size:12px;color:#6f8a7c;line-height:1.8}
+  .foot-col b{color:#fff;font-size:13px;display:block;margin-bottom:15px;letter-spacing:.04em}
+  .foot-col a{display:block;margin-bottom:10px;color:#8fb6a4;transition:color var(--dur-fast) ease}
+  .foot-col a:hover{color:var(--cyan)}
+  .foot-legal{padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:12px;color:#6f8a7c;line-height:1.7}
+  .foot-disc{max-width:820px}
+  @media(max-width:860px){.foot-top{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.foot-top{grid-template-columns:1fr}}
 
-  /* 確認用アウトライン（本番サイトには含めない） */
-  .review{background:#161c17;color:#c7d4cb;font-family:"Spline Sans Mono",ui-monospace,monospace;border-bottom:3px dashed #2c3a30}
-  .review .wrap{padding:18px 26px}
-  .review .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#0a1f16;background:var(--lime);padding:3px 10px;border-radius:5px;margin-bottom:12px}
-  .review .ttl{font-size:13px;color:#86988c;margin-bottom:10px}
-  .review ol{list-style:none;display:flex;flex-wrap:wrap;gap:7px 10px;counter-reset:r}
-  .review li{counter-increment:r;font-size:12.5px;line-height:1.5}
-  .review li a{display:inline-flex;align-items:baseline;gap:6px;color:#dbe7df;background:#212a23;border:1px solid #2c3a30;border-radius:6px;padding:5px 10px}
-  .review li a:hover{border-color:var(--lime);color:#fff}
-  .review li a::before{content:counter(r,decimal-leading-zero);color:var(--lime);font-weight:700}
-  .review .meta{margin-top:11px;font-size:11.5px;color:#74877b;line-height:1.7}
-  @media(max-width:560px){.review li{font-size:12px}}
-
-  /* reveal */
-  .rv{opacity:0;transform:translateY(22px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+  /* ============================================================
+     スクロールリビール
+     ============================================================ */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
   .rv.in{opacity:1;transform:none}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-  .hero-grid>div:first-child>*{animation:fadeUp .8s backwards cubic-bezier(.2,.8,.2,1)}
-  .hero-grid>div:first-child>.eyebrow{animation-delay:.05s}
-  .hero-grid>div:first-child>h1{animation-delay:.16s}
-  .hero-grid>div:first-child>p.lead{animation-delay:.28s}
-  .hero-grid>div:first-child>.note{animation-delay:.4s}
-  .hero-grid>div:first-child>.hero-cta{animation-delay:.5s}
-  .hero-grid>div:first-child>.chips{animation-delay:.6s}
-  .btn-line{position:relative;overflow:hidden}
-  .btn-line::after{content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .6s ease}
-  .btn-line:hover::after{left:140%}
-  @keyframes glowPulse{0%,100%{box-shadow:0 12px 26px -12px rgba(6,199,85,.55)}50%{box-shadow:0 16px 38px -10px rgba(6,199,85,.9)}}
-  .cta .btn-line{animation:glowPulse 2.8s ease-in-out infinite}
-  .fcard,.step,.plan{transition:.25s}
 
+  /* ============================================================
+     プリローダー（初回ロードの演出）
+     ============================================================ */
+  #preloader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--navy-2);overflow:hidden}
+  #preloader .pl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .pl-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:26px;opacity:0;transform:scale(.96);animation:plIn .6s var(--ease) .12s forwards}
+  .pl-logo{display:flex;align-items:center;gap:13px;font-weight:900;font-size:30px;letter-spacing:-.01em;color:#fff}
+  .pl-logo .pl-mark{width:40px;height:40px;border-radius:11px;background:var(--blue-grad);position:relative;overflow:hidden;box-shadow:0 8px 22px -8px rgba(11,143,91,.7);flex:none}
+  .pl-logo .pl-mark svg{position:absolute;inset:0;width:100%;height:100%}
+  .pl-progress{display:flex;align-items:center;gap:14px}
+  .pl-track{position:relative;width:180px;height:2px;background:rgba(255,255,255,.16);border-radius:2px;overflow:hidden}
+  .pl-bar{position:absolute;left:0;top:0;height:100%;width:0;background:var(--cyan);border-radius:2px}
+  .pl-count{font-size:13px;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right;letter-spacing:.02em}
+  #plWipe{position:fixed;inset:0;z-index:10000;background:linear-gradient(135deg,var(--cyan),var(--cyan-2));transform:translateY(-100%);will-change:transform;transition:transform .34s cubic-bezier(.65,0,.35,1);pointer-events:none}
+  @keyframes plIn{to{opacity:1;transform:none}}
+  @keyframes plDraw{to{stroke-dashoffset:0}}
+  @keyframes plFadeOut{to{opacity:0}}
+  .pl-mark svg path{stroke-dasharray:42;stroke-dashoffset:42;animation:plDraw .85s var(--ease) .25s forwards}
+  /* reduced-motion時の短いフェード（全体の *{animation:none} を上書きするため高詳細度＋!important） */
+  #preloader.pl-fade{animation:plFadeOut .3s ease forwards!important}
+  /* ヒーロー要素：プリローダー実行中(pl-run)のみ隠し、完了時のpl-run除去で一斉にトランジション */
+  .hero .pl-hero-el{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  html.pl-run .hero .pl-hero-el{opacity:0;transform:translateY(24px)}
+  .hero .pl-hero-el.in{opacity:1;transform:none}
+  html.pl-lock,html.pl-lock body{overflow:hidden}
+  html.pl-skip #preloader,html.pl-skip #plWipe{display:none}
+
+  /* ============================================================
+     prefers-reduced-motion
+     ============================================================ */
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
     .rv{opacity:1;transform:none}
-  }
-
-  @media(max-width:920px){
-    .hero-grid,.empathy,.agg,.proof{grid-template-columns:1fr;gap:38px}
-    .why-grid,.steps,.plans,.risk-grid{grid-template-columns:1fr}
-    .nav-links{display:none}
-    .foot-top{grid-template-columns:1fr 1fr}
-  }
-  @media(max-width:560px){
-    .hero{padding:48px 0 46px}
-    .cmp-row{grid-template-columns:1.2fr .9fr .9fr}
-    .cmp-row>div{padding:13px 12px;font-size:12.5px}
-    .foot-top{grid-template-columns:1fr}
-    .sec{padding:64px 0}
+    .mq-track{animation:none!important}
+    .glitch::after{display:none}
+    #preloader .pl-canvas{display:none}
+    #plWipe{display:none!important}
+    .pl-center{opacity:1;transform:none}
+    .pl-mark svg path{stroke-dashoffset:0}
+    .hero .pl-hero-el{opacity:1!important;transform:none!important}
+    .scn .nd-ic{opacity:1!important}
+    .scn .conn .dot{display:none}
+    /* 出金セクション：完成状態で静止表示 */
+    .wd-orb svg *{stroke-dashoffset:0!important}
+    .wd-feed .wd-row{opacity:1!important;transform:none!important}
+    .wd-feed .wd-row .ck{transform:none!important}
+    .wd-dot{display:none}
+    /* プール選定レーダー：確定状態（選定ノード点灯＋結線表示）で静止 */
+    .radar.rv{transform:none!important}
+    .rnode.sel .rnode-dot{background:var(--cyan)!important;border-color:var(--cyan-2)!important;box-shadow:0 0 12px 2px rgba(46,224,143,.85)!important}
+    .radar-links line{opacity:1!important;stroke-dashoffset:0!important}
   }
 </style>
+<noscript><style>#preloader,#plWipe{display:none!important}html.pl-run .hero .pl-hero-el{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
-<!-- Header -->
+<!-- ============================================================
+     プリローダー：判定＋フェイルセーフ（描画前に<html>へクラス付与）
+     ============================================================ -->
+<script>
+(function(){
+  try{
+    var root = document.documentElement;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var seen = false;
+    try{ seen = sessionStorage.getItem('preloaded') === '1'; }catch(e){}
+    if(seen){ root.classList.add('pl-skip'); return; }   // 2回目以降はオーバーレイを出さない
+    root.classList.add('pl-lock');
+    root.classList.add(reduce ? 'pl-lite' : 'pl-run');
+    // フェイルセーフ：3秒後に強制解除（本体スクリプトが失敗してもサイトは見える）
+    window.__plKill = function(){
+      try{
+        var p = document.getElementById('preloader'); if(p && p.parentNode) p.parentNode.removeChild(p);
+        var w = document.getElementById('plWipe'); if(w) w.style.display = 'none';
+        root.classList.remove('pl-lock');
+        root.classList.remove('pl-run');
+      }catch(e){}
+    };
+    setTimeout(function(){ if(window.__plKill) window.__plKill(); }, 3000);
+  }catch(e){}
+})();
+</script>
+<div id="preloader" role="presentation" aria-hidden="true">
+  <canvas class="pl-canvas" id="preloaderCanvas" aria-hidden="true"></canvas>
+  <div class="pl-center">
+    <div class="pl-logo">
+      <span class="pl-mark" aria-hidden="true">
+        <svg viewBox="0 0 30 30" fill="none"><path d="M8 20c0-6 4-10 10-10M8 14c0-4 3-6 7-6" stroke="rgba(255,255,255,.9)" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
+      </span>RePool
+    </div>
+    <div class="pl-progress">
+      <div class="pl-track"><div class="pl-bar" id="plBar"></div></div>
+      <div class="pl-count" id="plCount">0</div>
+    </div>
+  </div>
+</div>
+<div id="plWipe" aria-hidden="true"></div>
+
+<!-- ============================================================
+     上部ユーティリティバー
+     ============================================================ -->
+<div class="utilbar">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <span>LINE無料相談 受付中｜対応時間 10:00〜19:00</span><!-- 要確認: 対応時間 -->
+  </div>
+</div>
+
+<!-- ============================================================
+     ヘッダー（sticky）
+     ============================================================ -->
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo"><span class="mark"></span>RePool</a>
+    <a href="#" class="logo">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 30 30" fill="none"><path d="M8 20c0-6 4-10 10-10M8 14c0-4 3-6 7-6" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg>
+      </span>RePool
+    </a>
     <nav class="nav-links">
-      <a href="#why">手数料収入とは</a>
-      <a href="#agg">仕組み</a>
-      <a href="#pricing">料金プラン</a>
-      <a href="#faq">よくある質問</a>
+      <a href="#about">RePoolとは</a>
+      <a href="#how">流れ</a>
+      <a href="#engine">仕組み</a>
+      <a href="#pricing">料金</a>
+      <a href="#withdraw">出金について</a>
+      <a href="#risk">リスク</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <a href="https://app.repool.org/" class="nav-login" target="_blank" rel="noopener">ログイン</a>
-      <a href="#cta" class="btn btn-line">LINEで無料相談</a>
+      <a href="#cta" class="btn btn-ghost">お問い合わせ</a>
+      <a href="#cta" class="btn btn-blue">LINEで無料相談 →</a>
+      <button class="hamb" id="hamb" aria-label="メニューを開く"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<!-- Hero -->
+<!-- モバイルメニュー -->
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="モバイルメニュー">
+  <button class="mm-close" id="mmClose" aria-label="メニューを閉じる">&times;</button>
+  <a href="#about">RePoolとは</a>
+  <a href="#how">流れ</a>
+  <a href="#engine">仕組み</a>
+  <a href="#pricing">料金</a>
+  <a href="#withdraw">出金について</a>
+  <a href="#risk">リスク</a>
+  <a href="#faq">FAQ</a>
+  <a href="#cta" class="btn btn-blue">LINEで無料相談 →</a>
+</nav>
+
+<!-- ============================================================
+     チャットウィジェット（fixed 右下）
+     ============================================================ -->
+<div class="chat-widget" id="chatWidget">
+  <button class="cw-close" id="cwClose" aria-label="閉じる">&times;</button>
+  <div class="cw-title">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+    RePoolに相談
+  </div>
+  <div class="cw-sub">先月は32件のご相談がありました<!-- 要確認: 相談件数 --></div>
+  <a href="#" class="btn btn-cyan"><!-- 要確認: LINE URL -->相談する</a>
+</div>
+
+<!-- ============================================================
+     ヒーロー
+     ============================================================ -->
 <section class="hero" id="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">日本語対応・DeFiの手数料収入おまかせサービス</span>
-      <h1>「手数料収入」を、<br><span class="hl"><span class="nb">預けるだけで</span><span class="nb">受け取れる。</span></span></h1>
-      <p class="lead">DeFi（分散型金融）では、<b>取引が行われるたびに手数料が生まれます。</b>その手数料収入をあなたが受け取れるよう、むずかしい運用はRePoolが全部代行。あなたは<b>資金を預けるだけ。</b></p>
-      <p class="note">※ APRは過去実績で、将来の収益を保証しません。価格変動により資金が減少する可能性があります。</p>
-      <div class="hero-cta">
-        <a href="#cta" class="btn btn-line">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 2.6 1.5 4.9 3.8 6.4-.1.6-.6 2.3-.7 2.7 0 0-.1.2.1.3.1.1.3 0 .3 0 .4-.1 2.6-1.7 3.6-2.4.8.1 1.6.2 2.5.2 5.5 0 10-3.7 10-8.2C22 5.7 17.5 2 12 2z"/></svg>
-          LINEで無料相談する
-        </a>
-        <a href="#why" class="btn btn-ghost">手数料収入のしくみを見る</a>
-      </div>
-      <div class="chips">
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>まず$1,000・1ヶ月から</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>成果報酬型（固定費なし）</span>
-        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>いつでも出金OK</span>
-      </div>
-    </div>
-
-    <!-- Hero card：手数料リアルタイム積み上げ -->
-    <div class="hero-card rv">
-      <div class="hc-head">
-        <span class="t">RePool 管理画面（イメージ）</span>
-        <span class="live">Live</span>
-      </div>
-      <div class="hc-label">今月の累計手数料収入</div>
-      <div class="hc-accrual mono"><span class="yen">$</span><span id="accrual">124.30</span><span class="blink"></span></div>
-      <div class="hc-sub">ETH / USDC プールほか・取引のたびに加算中</div>
-      <div class="chart" id="chart"></div>
-      <div class="chart-x"><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span></div>
-      <div class="hc-foot">
-        <div class="hc-stat"><div class="l">実績 APR</div><div class="v mono">約29.6%</div></div>
-        <div class="hc-stat"><div class="l">出金</div><div class="v mono">いつでも</div></div>
-        <div class="hc-stat"><div class="l">配分先</div><div class="v mono">自動</div></div>
-      </div>
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-watermark" aria-hidden="true"><span>YIELD × POOL × AUTOMATION</span></div>
+  <div class="hero-inner">
+    <span class="hero-badge pl-hero-el">手数料収入が、積み上がる。</span>
+    <p class="hero-lead pl-hero-el">複数のDeFiプールへ自動配分する、</p>
+    <h1 class="pl-hero-el">
+      <span class="l"><span class="l-i">手数料収入型の</span></span>
+      <span class="l"><span class="l-i">運用おまかせサービス</span></span>
+    </h1>
+    <p class="hero-sub pl-hero-el">通貨の値動きを当てにいくのではなく、取引が行われるたびに生まれる<span class="cy">取引手数料を受け取る</span>。むずかしいプール選びも調整も、RePoolがまるごと代行します。</p>
+    <div class="hero-cta pl-hero-el">
+      <a href="#cta" class="btn btn-navy">LINEで無料相談 →</a>
     </div>
   </div>
+  <!-- スタッツ帯 -->
+  <div class="stats-band pl-hero-el">
+    <div class="stats-grid">
+      <div class="stat"><div class="num cu">約30<span class="u">%</span></div><div class="lbl">実績APR（過去12ヶ月）</div></div>
+      <div class="stat"><div class="num cu">15<span class="u">以上</span></div><div class="lbl">対応プロトコル</div></div>
+      <div class="stat"><div class="num">24時間<span class="u">365日</span></div><div class="lbl">自動モニタリング</div></div>
+      <div class="stat"><div class="num cu">$1,000<span class="u">〜</span></div><div class="lbl">最低運用額</div></div>
+      <div class="stat"><div class="num">毎週</div><div class="lbl">手数料の受け取りサイクル</div></div>
+    </div>
+  </div>
+  <p class="stats-note">※APRは過去実績で、将来の収益を保証しません。価格変動により運用資金が減少する可能性があります。</p>
 </section>
 
-<!-- 対応プロトコル marquee -->
-<section class="marquee" id="marquee">
+<!-- ============================================================
+     LogoMarquee（対応プロトコル）
+     ============================================================ -->
+<section class="marquee" aria-label="対応プロトコル">
   <div class="wrap"><div class="mq-label">RePoolが束ねるDeFiプロトコル（例）</div></div>
-  <div class="mq-track">
-    <span>Uniswap V3</span><span>Aerodrome</span><span>Curve</span><span>Balancer</span><span>PancakeSwap</span><span>Camelot</span>
-    <span>Uniswap V3</span><span>Aerodrome</span><span>Curve</span><span>Balancer</span><span>PancakeSwap</span><span>Camelot</span>
-  </div>
-</section>
-
-<!-- 共感 -->
-<section class="sec" id="empathy">
-  <div class="wrap empathy">
-    <div>
-      <span class="eyebrow">こんなお悩み、ありませんか</span>
-      <p class="lead-q" style="margin-top:18px">「手数料収入がもらえるらしい」。<br>でも<em>「自分でやるのはむずかしそう」</em>。<br>そこで止まっていませんか。</p>
-    </div>
-    <div class="pains">
-      <div class="pain"><span class="x">✕</span><p><b>どのプールが良いのか分からない。</b>手数料が貯まる場所は日々変わる。</p></div>
-      <div class="pain"><span class="x">✕</span><p><b>設定も管理も手間がかかる。</b>本業の片手間では回らない。</p></div>
-      <div class="pain"><span class="x">✕</span><p><b>英語サービスばかりで不安。</b>日本語で相談できる相手がいない。</p></div>
-      <div class="pain"><span class="x">✕</span><p><b>持っているだけでは手数料は入らない。</b>でも自分で動かすのはこわい。</p></div>
+  <div class="mq-viewport">
+    <div class="mq-track">
+      <span class="pill">Uniswap V3</span><span class="pill">Aerodrome</span><span class="pill">Curve</span><span class="pill">Balancer</span><span class="pill">PancakeSwap</span><span class="pill">Camelot</span><span class="pill">Maverick</span><span class="pill">Trader Joe</span>
+      <span class="pill">Uniswap V3</span><span class="pill">Aerodrome</span><span class="pill">Curve</span><span class="pill">Balancer</span><span class="pill">PancakeSwap</span><span class="pill">Camelot</span><span class="pill">Maverick</span><span class="pill">Trader Joe</span>
     </div>
   </div>
 </section>
 
-<!-- なぜ手数料収入か（暗部・対比） -->
-<section class="sec sec-dark" id="why">
+<!-- ============================================================
+     ProblemSection（ダーク・課題提起）
+     ============================================================ -->
+<section class="sec problem" id="problem">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <canvas class="problem-canvas" id="problemCanvas" aria-hidden="true"></canvas>
+  <span class="plus" style="top:12%;left:8%" aria-hidden="true">+</span>
+  <span class="plus" style="top:30%;right:12%" aria-hidden="true">+</span>
+  <span class="plus" style="bottom:20%;left:14%" aria-hidden="true">+</span>
+  <span class="plus" style="bottom:34%;right:9%" aria-hidden="true">+</span>
+  <div class="wrap problem-inner">
+    <div class="problem-head">
+      <span class="eyebrow on-dark">The Problem</span>
+      <h2><span class="glitch">自分でやるLP運用は、</span><br><span class="mark-cyan">もう限界</span>。</h2>
+    </div>
+    <div class="pblocks">
+      <div class="pblock rv">
+        <div class="pn">01</div>
+        <div>
+          <div class="plabel">常時監視の消耗</div>
+          <h3>レンジ外れ、ガス代、リバランス。<br>片手間では、回らない。</h3>
+          <p>手数料が貯まる価格帯（レンジ）は日々ずれ、外れれば収入は止まります。そのたびに手動で調整すればガス代（送金の実費）がかさみ、チャートから目が離せません。本業のかたわらで続けるには消耗が大きすぎます。</p>
+        </div>
+      </div>
+      <div class="pblock rv">
+        <div class="pn">02</div>
+        <div>
+          <div class="plabel">値動き頼みの限界</div>
+          <h3>価格を当てにいくほど、<br>気持ちがすり減っていく。</h3>
+          <p>安く買って高く売る値動き頼みのやり方は、外せば損も大きく、心も休まりません。RePoolが狙うのは価格の上下ではなく、売買が起きるたびに発生する取引手数料。市場が動くだけで収入が積み上がる設計です。</p>
+        </div>
+      </div>
+      <div class="pblock rv">
+        <div class="pn">03</div>
+        <div>
+          <div class="plabel">情報とツールの壁</div>
+          <h3>どのプールが良いのか、<br>そもそも判断できない。</h3>
+          <p>手数料効率やリスクの評価には専門知識が要り、良いプールを選び続けるのは容易ではありません。ツールの多くは英語で、日本語で相談できる相手もいない。情報とツールの壁の前で、多くの方が足を止めています。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ParticleDivider
+     ============================================================ -->
+<section class="divider" aria-label="RePoolの考え方">
+  <canvas class="divider-canvas" id="dividerCanvas" aria-hidden="true"></canvas>
+  <div class="divider-copy">
+    <p>値動きを当てない。<span class="cy">手数料を受け取る。</span></p>
+  </div>
+</section>
+
+<!-- ============================================================
+     About（RePoolとは）
+     ============================================================ -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-head">
+      <span class="eyebrow">About RePool</span>
+      <h2>複数のDeFiプールを<span class="bl">束ねて自動配分</span>する、<br>手数料アグリゲーター。<br>LP運用を、まるごと代行します。</h2>
+      <p>アグリゲーターとは、手数料が入る場所（プール）を複数まとめて、効率よく収益を集める仕組みのこと。手数料が貯まりやすい場所へ資金を束ねて配分・調整し続けます。あなたは資金を預けるだけで、運用収益が積み上がります。</p>
+    </div>
+    <div class="about-stats" data-rv-group>
+      <div class="cell rv"><div class="num cu">約30<span class="u">%</span></div><div class="lbl">実績APR（過去12ヶ月）</div></div>
+      <div class="cell rv"><div class="num cu">15<span class="u">以上</span></div><div class="lbl">対応プロトコル</div></div>
+      <div class="cell rv"><div class="num cu">500<span class="u">以上</span></div><div class="lbl">監視対象プール<!-- 要確認: 監視対象プール数 --></div></div>
+      <div class="cell rv"><div class="num">24時間<span class="u">365日</span></div><div class="lbl">自動モニタリング</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ご利用の流れ（Flow・make風シナリオ図・ダーク）
+     ============================================================ -->
+<section class="sec how rv" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">なぜ「手数料収入」なのか</span>
-      <h2><span class="nb">値上がりを狙うのではなく、</span><span class="nb">「手数料」を受け取る。</span></h2>
-      <p>RePoolが狙うのは価格の上下ではなく、売買が行われるたびに発生する「取引手数料」です。</p>
+      <span class="eyebrow on-dark">Flow</span>
+      <h2>ご利用の流れ</h2>
+      <p>ウォレット接続から出金まで。運用の手間はすべてRePoolが引き受けます。</p>
     </div>
-    <div class="why-grid">
-      <div class="why-card why-bad rv">
-        <span class="tg">⚑ よくあるやり方</span>
-        <h3>値動きに賭ける</h3>
-        <p>安く買って高く売る値上がり益狙い。下がれば損も大きく、チャートから目が離せません。</p>
-      </div>
-      <div class="why-card why-good rv">
-        <span class="tg">◆ RePoolのやり方</span>
-        <h3>手数料収入を受け取る</h3>
-        <p>取引所に資金を「置いておく」と、その資金が売買に使われるたびに、<b style="color:#fff">手数料の一部が分配</b>。市場が動くだけで積み上がります。</p>
-      </div>
-    </div>
-    <p class="why-note">取引が起きるたびに手数料が貯まる ── これがDeFiの流動性提供（LP）の仕組みです。<br>※ 価格変動による資金の増減は別途あり、損失が生じる可能性があります。</p>
-  </div>
-</section>
-
-<!-- アグリゲーター図解 -->
-<section class="sec" id="agg">
-  <div class="wrap agg">
-    <div class="agg-copy">
-      <span class="eyebrow">RePool = 手数料アグリゲーター</span>
-      <h2><span class="nb">「どこに置けば手数料が入るか」を、</span><span class="nb">RePoolが代わりに</span><span class="nb">選び続けます。</span></h2>
-      <p>アグリゲーターとは、<b>手数料が入る場所（プール）を複数まとめて、効率よく収益を集める仕組み</b>のこと。手数料が貯まりやすい場所へ、自動で配分・調整し続けます。</p>
-      <div class="agg-list">
-        <div class="agg-li"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></span><div><b>複数プールを横断して比較</b><span>手数料が入りやすい場所を選び続けます。</span></div></div>
-        <div class="agg-li"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9M21 3v6h-6"/></svg></span><div><b>自動で配分・調整（リバランス）</b><span>状況が変わっても手間なく最適化。</span></div></div>
-        <div class="agg-li"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><b>取りこぼしを減らす設計</b><span>持っているだけでは入らない手数料を効率的に。</span></div></div>
-      </div>
-    </div>
-    <div class="diagram rv">
-      <div class="dg-sources">
-        <div class="dg-src"><span class="d"></span>Uniswap V3 / ETH-USDC<span class="pct mono">42%</span></div>
-        <div class="dg-src"><span class="d"></span>Aerodrome / ETH-USDC<span class="pct mono">31%</span></div>
-        <div class="dg-src"><span class="d"></span>Curve / stable pool<span class="pct mono">27%</span></div>
-      </div>
-      <div class="dg-arrow">↑ 自動で最適配分 ↑</div>
-      <div class="dg-hub">
-        <div class="nm">RePool Aggregator</div>
-        <div class="ds">手数料が貯まりやすい場所へ束ねて配分・調整</div>
-      </div>
-      <div class="dg-arrow">↓ 手数料を還元 ↓</div>
-      <div class="dg-out">あなたの受取（手数料収入） <span class="amt mono">+$106 / 月</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 3ステップ -->
-<!-- 動画バンド（背景と同化・全幅ダーク） -->
-<section class="vband">
-  <div class="vstage rv">
-    <video autoplay loop muted playsinline poster="assets/flow-bg-poster.jpg">
-      <source src="assets/flow-bg.mp4" type="video/mp4">
-    </video>
-    <div class="vstage-title">
-      <span class="vt-eyebrow">ご利用の流れ</span>
-      <h2><span class="nb">預けるだけで、</span><span class="nb">あとはおまかせ。</span></h2>
-      <p>かんたん5ステップ。ウォレットをつないで預けたら、運用・手数料の積み上げ・出金まで自動で流れます。</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-dark" id="how">
-  <div class="wrap">
 
     <!-- make風シナリオ図（PC） -->
     <div class="scn rv">
@@ -601,159 +897,237 @@
       <div class="nd" style="left:89%;top:34%"><span class="nd-float"><span class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg></span></span><span class="nd-lb">出金</span></div>
     </div>
 
+    <!-- PC：ステップ説明グリッド（図の下） -->
+    <div class="how-steps" data-rv-group>
+      <div class="hs rv"><div class="hn">01</div><h3>接続</h3><p>お手持ちのウォレットをRePoolのサイトに接続します。</p></div>
+      <div class="hs rv"><div class="hn">02</div><h3>入金</h3><p>運用に使う暗号資産を送ります。$1,000相当から、金額はご自身で決められます。</p></div>
+      <div class="hs rv"><div class="hn">03</div><h3>自動運用</h3><p>複数のDeFiプールへ自動で配分し、状況に合わせて調整します。あなたの作業はありません。</p></div>
+      <div class="hs rv"><div class="hn">04</div><h3>手数料</h3><p>プールで発生した取引手数料が、収入として日々積み上がっていきます。</p></div>
+      <div class="hs rv"><div class="hn">05</div><h3>出金</h3><p>元本も手数料収入も、マイページからいつでも出金を申請できます。</p></div>
+    </div>
+
     <!-- モバイル：縦チェーン -->
     <div class="scn-m">
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></span><b>ウォレットを接続</b></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span><b>資金を預ける</b></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M21 3v6h-6"/></svg></span><b>RePoolが自動運用</b></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><b>手数料収入を受け取る</b></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg></span><b>いつでも出金</b></div>
+      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></span><div class="scn-mtxt"><b>ウォレットを接続</b><span class="scn-md">お手持ちのウォレットをRePoolのサイトに接続します。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span><div class="scn-mtxt"><b>資金を預ける</b><span class="scn-md">運用に使う暗号資産を送ります。$1,000相当から、金額はご自身で決められます。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M21 3v6h-6"/></svg></span><div class="scn-mtxt"><b>RePoolが自動運用</b><span class="scn-md">複数のDeFiプールへ自動で配分し、状況に合わせて調整します。あなたの作業はありません。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><div class="scn-mtxt"><b>手数料収入を受け取る</b><span class="scn-md">プールで発生した取引手数料が、収入として日々積み上がっていきます。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg></span><div class="scn-mtxt"><b>いつでも出金</b><span class="scn-md">元本も手数料収入も、マイページからいつでも出金を申請できます。</span></div></div>
     </div>
-
   </div>
 </section>
 
-<!-- 実績 -->
-<section class="sec" id="proof">
+<!-- ============================================================
+     Services（料金プラン）＋ 比較表
+     ============================================================ -->
+<section class="sec sec-gray" id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">運用実績の可視化</span>
-      <h2><span class="nb">「いくら手数料が入ったか」が、</span><span class="nb">毎月見える。</span></h2>
-      <p>手数料収入・成果報酬・出金を、月次レポートで公開。</p>
-    </div>
-    <div class="proof">
-      <div class="panel rv">
-        <h3>月次レポート（サンプル）</h3>
-        <p class="sub">2026年5月度・スタンダードプラン例</p>
-        <div class="report-row"><span>主な配分先</span><span class="v">Uniswap V3 ほか</span></div>
-        <div class="report-row"><span>運用資金</span><span class="v">$5,000</span></div>
-        <div class="report-row"><span>当月の手数料収入</span><span class="v plus">+$125</span></div>
-        <div class="report-row"><span>成果報酬（15%）</span><span class="v">−$19</span></div>
-        <div class="report-row"><span>お客さま受取</span><span class="v plus">+$106</span></div>
-      </div>
-      <div class="panel rv">
-        <h3>出金実績</h3>
-        <p class="sub">コミュニティに完了報告を蓄積しています</p>
-        <div class="log">
-          <div class="log-item"><span class="ck">✓</span>出金完了・T.K さま<span class="amt">$1,200</span></div>
-          <div class="log-item"><span class="ck">✓</span>出金完了・M.S さま<span class="amt">$350</span></div>
-          <div class="log-item"><span class="ck">✓</span>出金完了・Y.A さま<span class="amt">$8,260</span></div>
-          <div class="log-item"><span class="ck">✓</span>出金完了・R.N さま<span class="amt">$640</span></div>
-        </div>
-        <div class="wd-note"><b>受け取った手数料も、預けた資金も、いつでも出金OK。</b>ロック期間（引き出せない期間）はありません。出金申請から最短24時間で対応します。</div>
-      </div>
-    </div>
-    <p class="note" style="text-align:center;margin:24px auto 0;max-width:700px">※ 上記は説明のためのサンプル表示です。実際の手数料収入は市況・取引量・運用状況により変動し、価格変動により損失が生じる場合があります。過去の実績は将来の収益を保証するものではありません。</p>
-  </div>
-</section>
-
-<!-- 料金 -->
-<section class="sec sec-tint" id="pricing">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">料金プラン</span>
-      <h2><span class="nb">成果報酬型。</span><span class="nb">手数料収入が出なければ、</span><span class="nb">報酬$0。</span></h2>
+      <span class="eyebrow">Pricing</span>
+      <h2>成果報酬型。<br>手数料収入が出なければ、報酬$0。</h2>
       <p>固定費なし。いただくのは手数料収入への成果報酬のみ。大口ほど報酬率が下がります。</p>
     </div>
-    <div class="plans">
+    <div class="plans" data-rv-group>
       <div class="plan rv">
-        <div class="pname">Light</div>
+        <span class="tag">まずはお試し</span>
         <div class="pmin"><span class="num">$1,000</span><small>〜</small></div>
         <div class="fee">成果報酬 <b>手数料収入の20%</b></div>
-        <ul><li>まずは少額でお試し</li><li>出金：いつでも（48時間以内）</li><li>LINEチャットサポート</li><li>月次レポート</li></ul>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>まずは少額でお試し</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>出金：いつでも（48時間以内）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>LINEチャットサポート</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>月次レポート</li>
+        </ul>
         <a href="#cta" class="btn btn-ghost">このプランで相談</a>
+        <a href="#cta" class="more">詳しく見る →</a>
       </div>
       <div class="plan feat rv">
-        <div class="pname">Standard</div>
+        <span class="tag">バランス重視</span>
         <div class="pmin"><span class="num">$5,000</span><small>〜</small></div>
         <div class="fee">成果報酬 <b>手数料収入の15%</b></div>
-        <ul><li>バランス重視の定番プラン</li><li>出金：いつでも（24時間以内）</li><li>LINEチャットサポート</li><li>詳しい月次レポート</li></ul>
-        <a href="#cta" class="btn btn-green">このプランで相談</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>定番のスタンダードプラン</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>出金：いつでも（24時間以内）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>LINEチャットサポート</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>詳しい月次レポート</li>
+        </ul>
+        <a href="#cta" class="btn btn-blue">このプランで相談</a>
+        <a href="#cta" class="more">詳しく見る →</a>
       </div>
       <div class="plan rv">
-        <div class="pname">Premium</div>
+        <span class="tag">大口向け</span>
         <div class="pmin"><span class="num">$10,000</span><small>〜</small></div>
         <div class="fee">成果報酬 <b>手数料収入の10%</b></div>
-        <ul><li>大口向け・報酬率を優遇</li><li>出金：いつでも（24時間以内）</li><li>個別対応サポート</li><li>週次レポート</li></ul>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>報酬率を優遇</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>出金：いつでも（24時間以内）</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>個別対応サポート</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>週次レポート</li>
+        </ul>
         <a href="#cta" class="btn btn-ghost">このプランで相談</a>
+        <a href="#cta" class="more">詳しく見る →</a>
       </div>
     </div>
     <p class="plan-foot">管理手数料・口座維持費などの固定費は一切かかりません。いただくのは成果報酬のみです。</p>
-  </div>
-</section>
 
-<!-- 比較表 -->
-<section class="sec" id="compare">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">自分でやる場合との違い</span>
-      <h2><span class="nb">「面倒」を、</span><span class="nb">まるごとおまかせ。</span></h2>
-    </div>
+    <!-- 比較表 -->
     <div class="compare rv">
+      <div style="padding:24px 20px 24px"><div class="cmp-cap">「面倒」を、まるごとおまかせ。</div></div>
       <div class="cmp-row cmp-head"><div class="lbl">　</div><div class="them" style="color:var(--ink-soft)">自分でやる場合</div><div class="us">RePoolにおまかせ</div></div>
-      <div class="cmp-row"><div class="lbl">プール選び</div><div class="them">毎回自分で調べて選ぶ</div><div class="us">複数を横断して自動で選定</div></div>
-      <div class="cmp-row"><div class="lbl">配分・調整</div><div class="them">手動でリバランス</div><div class="us">自動で配分・調整を継続</div></div>
-      <div class="cmp-row"><div class="lbl">必要な知識</div><div class="them">技術者向け・自分で設定</div><div class="us">送金するだけ</div></div>
-      <div class="cmp-row"><div class="lbl">サポート</div><div class="them">基本なし・英語が中心</div><div class="us">日本語＋月次レポート</div></div>
+      <div class="cmp-row"><div class="lbl">プール選び</div><div class="them">毎回自分で調べて選ぶ</div><div class="us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>複数を横断して自動で選定</div></div>
+      <div class="cmp-row"><div class="lbl">配分・調整</div><div class="them">手動でリバランス</div><div class="us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>自動で配分・調整を継続</div></div>
+      <div class="cmp-row"><div class="lbl">必要な知識</div><div class="them">技術者向け・自分で設定</div><div class="us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>送金するだけ</div></div>
+      <div class="cmp-row"><div class="lbl">サポート</div><div class="them">基本なし・英語が中心</div><div class="us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>日本語＋月次レポート</div></div>
     </div>
   </div>
 </section>
 
-<!-- 出金について -->
-<section class="sec sec-tint" id="withdraw">
+<!-- ============================================================
+     ListDB（プール選定エンジン）
+     ============================================================ -->
+<section class="sec" id="engine">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">出金について</span>
-      <h2><span class="nb">預けた資金も、</span><span class="nb">増えた手数料も、</span><span class="nb">いつでも引き出せます。</span></h2>
-      <p>「一度預けたら、しばらく動かせないのでは？」というご不安に、はっきりお答えします。RePoolに資金のロック期間（引き出せない期間）はありません。</p>
+    <div class="engine">
+      <div class="engine-copy">
+        <span class="eyebrow">Pool Selection</span>
+        <h2>手数料効率とリスクで絞り込む、<br>プール選定エンジン。</h2>
+        <p>チェーン・プール属性・戦略という切り口で、数百のプールを横断的に評価。手数料が貯まりやすく、かつリスクを抑えられる場所へ、資金を自動で配分し続けます。判断も移し替えも、あなたの手は必要ありません。</p>
+        <div class="engine-stats">
+          <div class="es"><div class="num cu">500<span class="u">以上</span></div><div class="lbl">監視対象プール<!-- 要確認: 監視対象プール数 --></div></div>
+          <div class="es"><div class="num cu">15<span class="u">以上</span></div><div class="lbl">対応プロトコル<!-- 要確認: 対応プロトコル数 --></div></div>
+        </div>
+      </div>
+      <div class="radar rv">
+        <div class="radar-stage" aria-hidden="true">
+          <span class="radar-ring r3"></span>
+          <span class="radar-ring r2"></span>
+          <span class="radar-ring r1"></span>
+          <span class="radar-sweep"></span>
+          <svg class="radar-links" viewBox="0 0 100 100" fill="none">
+            <line class="lk1" x1="50" y1="50" x2="56.8" y2="31.2" pathLength="1"/>
+            <line class="lk2" x1="50" y1="50" x2="62.9" y2="65.3" pathLength="1"/>
+            <line class="lk3" x1="50" y1="50" x2="30.7" y2="73.0" pathLength="1"/>
+          </svg>
+          <span class="radar-core"><span class="radar-core-dot"></span></span>
+          <span class="rnode sel s1" style="left:56.8%;top:31.2%;--ang:20"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">Ethereum</span></span></span>
+          <span class="rnode" style="left:84.6%;top:30.0%;--ang:60"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">Arbitrum</span></span></span>
+          <span class="rnode up" style="left:79.5%;top:55.2%;--ang:100"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">Base</span></span></span>
+          <span class="rnode sel s2 up" style="left:62.9%;top:65.3%;--ang:140"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">ステーブルペア</span></span></span>
+          <span class="rnode up" style="left:50.0%;top:90.0%;--ang:180"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">手数料率 高</span></span></span>
+          <span class="rnode sel s3 up" style="left:30.7%;top:73.0%;--ang:220"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">レンジ集中</span></span></span>
+          <span class="rnode up" style="left:30.3%;top:53.5%;--ang:260"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">広域レンジ</span></span></span>
+          <span class="rnode" style="left:15.4%;top:30.0%;--ang:300"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">TVL安定</span></span></span>
+          <span class="rnode" style="left:39.7%;top:21.8%;--ang:340"><span class="rnode-in"><span class="rnode-dot"></span><span class="rnode-lb">新興プール</span></span></span>
+        </div>
+        <p class="radar-note">※説明のためのサンプル表示です。</p>
+      </div>
     </div>
-    <div class="wd-grid">
-      <div class="wd-card2 rv">
-        <span class="wd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
-        <h3><span class="nb">預けた資金は</span><span class="nb">いつでも引き出し可能</span></h3>
-        <p>運用のために送っていただいた資金は、好きなタイミングで全額でも一部でも出金できます。最低預入期間や解約手数料はありません。</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     出金について
+     ============================================================ -->
+<section class="sec sec-gray" id="withdraw">
+  <div class="wrap">
+    <div class="wd-layout">
+      <!-- 左：見出し＋安心ポイント -->
+      <div class="wd-left">
+        <div class="sec-head">
+          <span class="eyebrow">Withdrawals</span>
+          <h2>預けた資金も、増えた手数料も、<br>いつでも引き出せます。</h2>
+          <p>「一度預けたら、しばらく動かせないのでは？」というご不安に、はっきりお答えします。RePoolに資金のロック期間（引き出せない期間）はありません。</p>
+        </div>
+        <ul class="wd-feat" data-rv-group>
+          <li class="wd-fi rv">
+            <span class="wd-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="2" y="6" width="20" height="12" rx="2"/><circle pathLength="1" cx="12" cy="12" r="2.5"/></svg></span>
+            <div class="wd-ft">
+              <h3>預けた資金はいつでも引き出し可能</h3>
+              <p>運用のために送っていただいた資金は、好きなタイミングで全額でも一部でも出金できます。最低預入期間や解約手数料はありません。</p>
+            </div>
+          </li>
+          <li class="wd-fi rv">
+            <span class="wd-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span>
+            <div class="wd-ft">
+              <h3>受け取った手数料もいつでも出金可能</h3>
+              <p>日々積み上がった手数料収入も、元本とは別に、貯まったぶんをいつでも引き出せます。受け取って使うのも、そのまま運用を続けるのも自由です。</p>
+            </div>
+          </li>
+          <li class="wd-fi rv">
+            <span class="wd-orb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M12 7.5V12l3 1.8"/></svg></span>
+            <div class="wd-ft">
+              <h3>申請から、最短24時間で</h3>
+              <p>サイトにログインし、マイページから出金を申請すると、内容を確認のうえ最短24時間（プランにより最長48時間）以内に、ご指定のウォレットへお送りします。</p>
+            </div>
+          </li>
+        </ul>
       </div>
-      <div class="wd-card2 rv">
-        <span class="wd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span>
-        <h3><span class="nb">受け取った手数料も</span><span class="nb">いつでも出金可能</span></h3>
-        <p>日々積み上がった手数料収入も、元本とは別に、貯まったぶんをいつでも引き出せます。受け取って使うのも、そのまま運用を続けるのも自由です。</p>
-      </div>
-      <div class="wd-card2 rv">
-        <span class="wd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></svg></span>
-        <h3>申請から、最短24時間で</h3>
-        <p>サイトにログインし、マイページから出金を申請すると、内容を確認のうえ最短24時間（プランにより最長48時間）以内に、ご指定のウォレットへお送りします。</p>
+
+      <!-- 右：出金コンソール -->
+      <div class="wd-right rv">
+        <div class="wd-console">
+          <div class="wd-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="wd-bt">出金申請</span>
+          </div>
+          <div class="wd-cbody">
+            <!-- ステップ進行：申請 → 確認 → 着金 -->
+            <div class="wd-steps" aria-hidden="true">
+              <div class="wd-track"><span class="wd-fill"></span><span class="wd-dot"></span></div>
+              <div class="wd-nodes">
+                <div class="wd-step"><span class="wd-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="wd-slb">申請</span></div>
+                <div class="wd-step"><span class="wd-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="wd-slb">確認</span></div>
+                <div class="wd-step"><span class="wd-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span class="wd-slb">着金</span></div>
+              </div>
+            </div>
+            <!-- 出金ログのライブフィード（サンプル表示） -->
+            <h3 class="wd-fh">出金実績</h3>
+            <p class="wd-fsub">コミュニティに完了報告を蓄積しています</p>
+            <div class="wd-feed">
+              <div class="wd-row"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>出金完了・T.K さま<span class="amt cu">$1,200</span></div>
+              <div class="wd-row"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>出金完了・M.S さま<span class="amt cu">$350</span></div>
+              <div class="wd-row"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>出金完了・Y.A さま<span class="amt cu">$8,260</span></div>
+              <div class="wd-row"><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>出金完了・R.N さま<span class="amt cu">$640</span></div>
+            </div>
+            <p class="mock-note" style="margin-top:16px;padding-top:14px">※説明のためのサンプル表示です。金額はイメージです。<!-- 要確認: 出金実績 --></p>
+          </div>
+        </div>
       </div>
     </div>
     <p class="wd-foot">※ 出金時のブロックチェーン手数料（ガス代）などの実費はご負担いただく場合があります。暗号資産の価格変動により、出金時の資産評価額が増減する可能性があります。</p>
   </div>
 </section>
 
-<!-- リスク開示 -->
+<!-- ============================================================
+     リスク開示（ダーク・番号ブロック）
+     ============================================================ -->
 <section class="sec risk" id="risk">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow" style="color:#7e6420">大切なお知らせ</span>
-      <h2><span class="nb">はじめる前に、</span><span class="nb">リスクをご確認ください</span></h2>
-      <p style="color:#8a6d1f">良いことだけをお伝えするつもりはありません。ご納得いただいたうえで始めていただくために、必ずお読みください。</p>
+      <span class="eyebrow on-dark">Risk Disclosure</span>
+      <h2>はじめる前に、<br>リスクをご確認ください</h2>
+      <p>良いことだけをお伝えするつもりはありません。ご納得いただいたうえで始めていただくために、必ずお読みください。</p>
     </div>
-    <div class="risk-grid">
-      <div class="risk-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><p><b>価格変動リスク：</b>暗号資産の価格変動により、手数料収入があっても運用資金全体が減少する可能性があります。</p></div>
-      <div class="risk-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7v6c0 5 4 8 10 9 6-1 10-4 10-9V7z M9 12l2 2 4-4"/></svg></span><p><b>技術的リスク：</b>DeFiプロトコルのハッキング等により、損失が生じる可能性があります。</p></div>
-      <div class="risk-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><p><b>元本保証はありません：</b>本サービスは元本を保証するものではありません。</p></div>
-      <div class="risk-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></svg></span><p><b>将来の保証ではありません：</b>過去の手数料収入・APRは、将来の収益を保証するものではありません。</p></div>
+    <div class="risk-grid" data-rv-group>
+      <div class="risk-item rv"><div class="rn">01</div><div><h3>価格変動リスク</h3><p>暗号資産の価格変動により、手数料収入があっても運用資金全体が減少する可能性があります。</p></div></div>
+      <div class="risk-item rv"><div class="rn">02</div><div><h3>技術的リスク</h3><p>DeFiプロトコルのハッキング等により、損失が生じる可能性があります。</p></div></div>
+      <div class="risk-item rv"><div class="rn">03</div><div><h3>元本保証はありません</h3><p>本サービスは元本を保証するものではありません。元本の保証はなく、運用の結果によっては損失が生じる場合があります。</p></div></div>
+      <div class="risk-item rv"><div class="rn">04</div><div><h3>将来の保証ではありません</h3><p>過去の手数料収入・APRは過去実績で、将来の収益を保証しません。</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="sec sec-tint" id="faq">
+<!-- ============================================================
+     FAQ
+     ============================================================ -->
+<section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">よくある質問</span>
+      <span class="eyebrow">FAQ</span>
       <h2>はじめての方へ</h2>
     </div>
     <div class="faq">
-      <details open><summary>「手数料収入」とは何ですか？</summary><p>分散型取引所(DEX)では、利用者の売買が成立するたびに手数料が発生します。流動性を提供している人は、その手数料の一部を受け取れます。RePoolは、この手数料が貯まりやすいプールへ資金を配分し、収入として積み上げていく仕組みです。価格の値上がり益を狙うものではありません。</p></details>
+      <details open><summary>「手数料収入」とは何ですか？</summary><p>分散型取引所(DEX)では、利用者の売買が成立するたびに手数料が発生します。流動性を提供している人は、その手数料の一部を受け取れます。RePoolは、この手数料が貯まりやすいプールへ資金を配分し、収入として積み上げていく仕組みです。価格の値上がりを狙うものではありません。</p></details>
       <details><summary>「アグリゲーター」とは何ですか？</summary><p>複数のDeFiプール（手数料が入る場所）を束ねて、効率よく収益を集める仕組みのことです。RePoolが、手数料が貯まりやすい場所を選び続け、自動で配分・調整します。あなたがプールを選んだり移し替えたりする必要はありません。</p></details>
       <details><summary>いくらから始められますか？</summary><p>$1,000相当の暗号資産から始められます。まずは少額・1ヶ月でお試しいただき、手数料収入の状況をご確認のうえ継続・増額をご判断いただけます。</p></details>
       <details><summary>送ったお金は、いつでも引き出せますか？</summary><p>はい、サイトのマイページからいつでも出金を申請できます。プランに応じて最短24〜48時間以内に対応します。ロック期間（引き出せない期間）はありません。</p></details>
@@ -764,12 +1138,15 @@
   </div>
 </section>
 
-<!-- CTA -->
+<!-- ============================================================
+     最終CTA
+     ============================================================ -->
 <section class="cta" id="cta">
-  <div class="wrap">
-    <h2><span class="nb">まず$1,000で、1ヶ月。</span><br><span class="nb">手数料収入を、</span><span class="nb">体験してみませんか。</span></h2>
+  <canvas class="cta-canvas" id="ctaCanvas" aria-hidden="true"></canvas>
+  <div class="cta-inner">
+    <h2>まず$1,000で、1ヶ月。<br>手数料収入を、体験してみませんか。</h2>
     <p>無理な勧誘はしません。まずはLINEで、気軽にご相談ください。</p>
-    <a href="#" class="btn btn-line">
+    <a href="#" class="btn btn-white"><!-- 要確認: LINE URL -->
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 5.7 2 10.2c0 2.6 1.5 4.9 3.8 6.4-.1.6-.6 2.3-.7 2.7 0 0-.1.2.1.3.1.1.3 0 .3 0 .4-.1 2.6-1.7 3.6-2.4.8.1 1.6.2 2.5.2 5.5 0 10-3.7 10-8.2C22 5.7 17.5 2 12 2z"/></svg>
       LINEで無料相談する
     </a>
@@ -777,60 +1154,406 @@
   </div>
 </section>
 
-<!-- Footer -->
-<footer id="footer">
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer>
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <div class="logo"><span class="mark"></span>RePool</div>
+        <div class="logo"><span class="mark" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"><path d="M8 20c0-6 4-10 10-10M8 14c0-4 3-6 7-6" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg></span>RePool</div>
         <p>日本語対応のDeFi手数料アグリゲーター。複数のプールを束ね、手数料収入が貯まりやすい場所へ自動で配分します。</p>
+        <div class="company">
+          <!-- 要確認: 法人情報 -->
+          運営会社：（法人名 要確認）<br>
+          所在地：（住所 要確認）／ 連絡先：（LINE 要確認）
+        </div>
       </div>
-      <div class="foot-col"><b>サービス</b><a href="#why">手数料収入とは</a><a href="#agg">仕組み</a><a href="#pricing">料金プラン</a><a href="#proof">運用実績</a></div>
-      <div class="foot-col"><b>その他</b><a href="#">提携パートナー募集</a><a href="#cta">お問い合わせ</a></div>
-      <div class="foot-col"><b>規約・方針</b><a href="#">利用規約</a><a href="#">プライバシーポリシー</a><a href="#">特定商取引法に基づく表記</a><a href="#">リスク開示</a></div>
+      <div class="foot-col"><b>サービス</b><a href="#about">RePoolとは</a><a href="#how">ご利用の流れ</a><a href="#engine">仕組み</a><a href="#pricing">料金プラン</a><a href="#withdraw">出金について</a></div>
+      <div class="foot-col"><b>その他</b><a href="#cta">お問い合わせ</a><a href="#">提携パートナー募集</a></div>
+      <div class="foot-col"><b>規約・方針</b><a href="#">利用規約</a><a href="#">プライバシーポリシー</a><a href="#">特定商取引法に基づく表記</a><a href="#risk">リスク開示</a></div>
     </div>
     <div class="foot-legal">
       <div class="foot-disc">
         <p>※ 本サービスは「DeFi運用の代行サービス」であり、金融商品・投資商品の販売・募集ではありません。手数料収入は取引量等により変動し、暗号資産の価格変動およびDeFiプロトコルのリスクにより、運用資金が減少する可能性があります。元本の保証はなく、過去の運用実績・APRは将来の収益を保証するものではありません。記載の数値は実績または説明用の参考値です。</p>
       </div>
-      <div>© 2026 RePool. All rights reserved.</div>
+      <div>&copy; 2026 RePool. All rights reserved.</div>
     </div>
   </div>
 </footer>
 
 <script>
-  // Hero chart bars
+(function(){
+  "use strict";
+  var prefersReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ============================================================
+     共通パーティクル canvas（点＋近接ノード間の線／マウス反応）
+     - rAFはIntersectionObserverで非表示時に停止
+     - document.visibilitychangeでも停止
+     - prefers-reduced-motion:reduce では1回だけ静止描画
+     ============================================================ */
+  function initParticles(canvas, opts){
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    opts = opts || {};
+    var rgb = opts.color || '46,224,143';
+    var density = opts.density || 0.00009;   // ノード数 = 面積 × density
+    var maxDist = opts.maxDist || 130;
+    var speed = opts.speed || 0.28;
+    var dotR = opts.dotR || 1.6;
+    var lineAlpha = opts.lineAlpha || 0.5;
+    var dotAlpha = opts.dotAlpha || 0.75;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, nodes = [];
+    var mouse = { x: -9999, y: -9999 };
+    var running = false, rafId = null, onScreen = false, tabVisible = true;
+
+    function resize(){
+      var r = canvas.getBoundingClientRect();
+      w = Math.max(1, r.width); h = Math.max(1, r.height);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build();
+    }
+    function build(){
+      var target = Math.max(14, Math.min(110, Math.round(w * h * density)));
+      nodes = [];
+      for(var i=0;i<target;i++){
+        nodes.push({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          vx: (Math.random()-0.5)*speed,
+          vy: (Math.random()-0.5)*speed
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      var i, j, a, b, dx, dy, dist;
+      // 線
+      for(i=0;i<nodes.length;i++){
+        a = nodes[i];
+        for(j=i+1;j<nodes.length;j++){
+          b = nodes[j];
+          dx = a.x-b.x; dy = a.y-b.y;
+          dist = Math.sqrt(dx*dx+dy*dy);
+          if(dist < maxDist){
+            ctx.strokeStyle = 'rgba('+rgb+','+(lineAlpha*(1-dist/maxDist)).toFixed(3)+')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+        // マウス近接の線
+        dx = a.x-mouse.x; dy = a.y-mouse.y;
+        dist = Math.sqrt(dx*dx+dy*dy);
+        if(dist < maxDist*1.4){
+          ctx.strokeStyle = 'rgba('+rgb+','+(0.5*(1-dist/(maxDist*1.4))).toFixed(3)+')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+        }
+      }
+      // 点
+      ctx.fillStyle = 'rgba('+rgb+','+dotAlpha+')';
+      for(i=0;i<nodes.length;i++){
+        a = nodes[i];
+        ctx.beginPath();
+        ctx.arc(a.x,a.y,dotR,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    function step(){
+      var i, a;
+      for(i=0;i<nodes.length;i++){
+        a = nodes[i];
+        a.x += a.vx; a.y += a.vy;
+        // マウスに軽く反応
+        var dx = a.x-mouse.x, dy = a.y-mouse.y;
+        var d2 = dx*dx+dy*dy;
+        if(d2 < 9000 && d2 > 0.01){
+          var f = (1 - d2/9000) * 0.4;
+          a.x += (dx/Math.sqrt(d2))*f;
+          a.y += (dy/Math.sqrt(d2))*f;
+        }
+        if(a.x < 0){a.x=0;a.vx*=-1;} else if(a.x > w){a.x=w;a.vx*=-1;}
+        if(a.y < 0){a.y=0;a.vy*=-1;} else if(a.y > h){a.y=h;a.vy*=-1;}
+      }
+      draw();
+      rafId = requestAnimationFrame(step);
+    }
+    function start(){
+      if(running || !onScreen || !tabVisible) return;
+      running = true;
+      rafId = requestAnimationFrame(step);
+    }
+    function stop(){
+      running = false;
+      if(rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    resize();
+    var parent = canvas.parentElement;
+    var onResize = function(){ dpr = Math.min(window.devicePixelRatio || 1, 2); resize(); };
+    var onMove = null, onLeave = null, io = null, onVis = null;
+    window.addEventListener('resize', onResize, {passive:true});
+
+    // 後始末（rAF停止・全リスナー解除）。呼び出し側は戻り値を無視してよい
+    function destroy(){
+      stop();
+      window.removeEventListener('resize', onResize);
+      if(parent){
+        if(onMove) parent.removeEventListener('mousemove', onMove);
+        if(onLeave) parent.removeEventListener('mouseleave', onLeave);
+      }
+      if(io) io.disconnect();
+      if(onVis) document.removeEventListener('visibilitychange', onVis);
+    }
+
+    if(prefersReduce){ draw(); return { destroy: destroy }; }  // 静止描画のみ
+
+    // マウス反応（canvas領域内）
+    onMove = function(e){
+      var r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+    };
+    onLeave = function(){ mouse.x = -9999; mouse.y = -9999; };
+    parent.addEventListener('mousemove', onMove, {passive:true});
+    parent.addEventListener('mouseleave', onLeave, {passive:true});
+
+    // 画面内でのみ稼働
+    io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ onScreen = e.isIntersecting; if(onScreen) start(); else stop(); });
+    }, {threshold:0});
+    io.observe(canvas);
+
+    onVis = function(){
+      tabVisible = !document.hidden;
+      if(tabVisible) start(); else stop();
+    };
+    document.addEventListener('visibilitychange', onVis);
+
+    return { destroy: destroy };
+  }
+
+  initParticles(document.getElementById('heroCanvas'), {color:'255,255,255', density:0.00010, maxDist:130, dotAlpha:0.7, lineAlpha:0.4});
+  initParticles(document.getElementById('problemCanvas'), {color:'46,224,143', density:0.00007, maxDist:120, dotAlpha:0.5, lineAlpha:0.4});
+  initParticles(document.getElementById('dividerCanvas'), {color:'46,224,143', density:0.00011, maxDist:140, dotAlpha:0.7, lineAlpha:0.5});
+  initParticles(document.getElementById('ctaCanvas'), {color:'255,255,255', density:0.00009, maxDist:130, dotAlpha:0.6, lineAlpha:0.35});
+
+  /* ============================================================
+     プリローダー本体（タイマー駆動：ロゴ→プログレス→カーテンワイプ→ヒーローstagger）
+     ============================================================ */
   (function(){
-    var heights=[42,55,48,68,74,88];
-    var c=document.getElementById('chart');
-    heights.forEach(function(h,i){
-      var b=document.createElement('div');
-      b.className='bar';
-      b.style.height=h+'%';
-      b.style.animationDelay=(0.13*i+0.2)+'s';
-      c.appendChild(b);
+    var root = document.documentElement;
+    var pre = document.getElementById('preloader');
+    var wipe = document.getElementById('plWipe');
+    var lite = root.classList.contains('pl-lite');
+    var run  = root.classList.contains('pl-run');
+    var skip = root.classList.contains('pl-skip');
+
+    function mark(){ try{ sessionStorage.setItem('preloaded','1'); }catch(e){} }
+    function removePre(){ if(pre && pre.parentNode) pre.parentNode.removeChild(pre); }
+    function revealHero(stagger){
+      var els = document.querySelectorAll('.hero .pl-hero-el');
+      for(var i=0;i<els.length;i++){ if(stagger) els[i].style.transitionDelay = (i*0.07)+'s'; els[i].classList.add('in'); }
+      root.classList.remove('pl-run');   // ここで隠し状態が解除され、遅延付きで一斉にトランジション
+      if(stagger){ setTimeout(function(){ for(var j=0;j<els.length;j++) els[j].style.transitionDelay=''; }, 1300); }
+    }
+
+    // スキップ／非対象：オーバーレイを消してヒーロー即表示（スクロール位置は変えない）
+    if(skip || (!run && !lite)){
+      removePre();
+      if(wipe) wipe.style.display = 'none';
+      root.classList.remove('pl-lock'); root.classList.remove('pl-run');
+      return;
+    }
+
+    try{
+      // reduced-motion：パーティクル・ワイプ・staggerなし。短いフェードアウトのみ
+      if(lite){
+        setTimeout(function(){
+          if(!pre){ root.classList.remove('pl-lock'); mark(); return; }
+          pre.classList.add('pl-fade');
+          setTimeout(function(){ removePre(); root.classList.remove('pl-lock'); mark(); }, 340);
+        }, 120);
+        return;
+      }
+
+      // 通常：背景パーティクル（共通関数を流用）
+      var particles = null;
+      try{ particles = initParticles(document.getElementById('preloaderCanvas'), {color:'46,224,143', density:0.00010, maxDist:130, dotAlpha:0.7, lineAlpha:0.45}); }catch(e){}
+
+      var bar = document.getElementById('plBar');
+      var count = document.getElementById('plCount');
+      var DUR = 950, MIN = 560, done = false;
+      function nowms(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+      var t0 = nowms();
+
+      // フォント読み込み完了で早めに加速（合計上限は超えない：DURは短くするのみ）
+      if(document.fonts && document.fonts.ready && document.fonts.ready.then){
+        document.fonts.ready.then(function(){ var el = nowms()-t0; DUR = Math.max(MIN, Math.min(DUR, el+180)); }).catch(function(){});
+      }
+
+      function frame(){
+        var t = Math.min((nowms()-t0)/DUR, 1);
+        var e = 1 - Math.pow(1-t, 3);
+        var pct = Math.round(e*100);
+        if(bar) bar.style.width = pct+'%';
+        if(count) count.textContent = pct;
+        if(t < 1){ requestAnimationFrame(frame); } else { startWipe(); }
+      }
+
+      function startWipe(){
+        if(done) return; done = true;
+        if(wipe) wipe.style.transform = 'translateY(0)';        // 上→下にカバー
+        setTimeout(function(){
+          if(particles && particles.destroy) particles.destroy(); // rAF停止・リスナー解除
+          if(pre) pre.style.display = 'none';                    // ワイプ中に本体を消す
+          if(wipe) wipe.style.transform = 'translateY(100%)';    // そのまま下へ抜ける
+          setTimeout(finish, 380);
+        }, 380);
+      }
+
+      function finish(){
+        if(wipe) wipe.style.display = 'none';
+        root.classList.remove('pl-lock');                        // スクロールロック解除
+        revealHero(true);                                        // ヒーローstagger登場
+        mark();
+        removePre();
+      }
+
+      requestAnimationFrame(frame);
+    }catch(err){
+      // 何かあってもサイトは見える状態に
+      if(window.__plKill) window.__plKill();
+      revealHero(false);
+    }
+  })();
+
+  /* ============================================================
+     スクロールリビール（単体 .rv / グループ data-rv-group をステガー）
+     ============================================================ */
+  (function(){
+    if(prefersReduce){
+      document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.14});
+    document.querySelectorAll('.rv').forEach(function(el){ if(!el.closest('[data-rv-group]')) io.observe(el); });
+
+    var gio = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var kids = e.target.querySelectorAll(':scope > .rv');
+        for(var i=0;i<kids.length;i++){ kids[i].style.transitionDelay = (i*0.09)+'s'; kids[i].classList.add('in'); }
+        gio.unobserve(e.target);
+      });
+    }, {threshold:0.14});
+    document.querySelectorAll('[data-rv-group]').forEach(function(el){ gio.observe(el); });
+  })();
+
+  /* ============================================================
+     カウントアップ（先頭の数値のみを 0→実数、表示時1回のみ）
+     ============================================================ */
+  (function(){
+    var els = [].slice.call(document.querySelectorAll('.cu'));
+    if(!els.length) return;
+
+    els.forEach(function(el){
+      // 数値を含むテキストノード（.u 要素より前）を対象化
+      var textNodes = [];
+      for(var k=0;k<el.childNodes.length;k++){
+        var n = el.childNodes[k];
+        if(n.nodeType === 3) textNodes.push(n);   // テキストノードのみ
+      }
+      if(!textNodes.length) return;
+      var raw = textNodes.map(function(n){return n.textContent;}).join('');
+      var m = raw.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+      if(!m){ return; }
+      var prefix = m[1], suffix = m[3];
+      var numStr = m[2];
+      var dot = numStr.indexOf('.');
+      var decimals = dot < 0 ? 0 : (numStr.length - dot - 1);
+      var value = parseFloat(numStr.replace(/,/g,''));
+
+      function render(n){
+        var out = prefix + n.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals}) + suffix;
+        // 先頭テキストノードに全文、残りは空に（.u 要素は別なので保持）
+        textNodes[0].textContent = out;
+        for(var i=1;i<textNodes.length;i++) textNodes[i].textContent = '';
+      }
+
+      if(prefersReduce){ render(value); return; }
+      render(0);
+
+      var done = false;
+      var obs = new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting || done) return;
+          done = true; obs.unobserve(el);
+          var dur = 1100, start = null;
+          function stepc(ts){
+            if(start === null) start = ts;
+            var t = Math.min((ts-start)/dur, 1);
+            var eased = 1 - Math.pow(1-t, 3);
+            render(value*eased);
+            if(t < 1) requestAnimationFrame(stepc); else render(value);
+          }
+          requestAnimationFrame(stepc);
+        });
+      }, {threshold:0.5});
+      obs.observe(el);
     });
   })();
 
-  // 手数料リアルタイム積み上げ（イメージ演出）
+  /* ============================================================
+     出金コンソール：ログのライブフィード（1件ずつスライドイン）
+     ============================================================ */
   (function(){
-    var el=document.getElementById('accrual');
-    if(!el)return;
-    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    var val=124.30;
-    function fmt(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-    if(reduce){el.textContent=fmt(val);return;}
-    setInterval(function(){
-      val+=(Math.floor(Math.random()*5)+1)/100; // 1〜5セントずつ積み上がる演出
-      el.textContent=fmt(val);
-    },1400);
+    var feed = document.querySelector('.wd-feed');
+    if(!feed) return;
+    if(prefersReduce){ feed.classList.add('in'); return; }
+    var o = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ feed.classList.add('in'); o.unobserve(feed); } });
+    }, {threshold:0.3});
+    o.observe(feed);
   })();
 
-  // Scroll reveal
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
-  },{threshold:.14});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  /* ============================================================
+     チャットウィジェット 閉じる（セッション内で閉じたまま）
+     ============================================================ */
+  (function(){
+    var cw = document.getElementById('chatWidget');
+    var close = document.getElementById('cwClose');
+    if(cw && close){ close.addEventListener('click', function(){ cw.classList.add('hidden'); }); }
+  })();
+
+  /* ============================================================
+     ハンバーガーメニュー
+     ============================================================ */
+  (function(){
+    var hamb = document.getElementById('hamb');
+    var menu = document.getElementById('mobileMenu');
+    var backdrop = document.getElementById('menuBackdrop');
+    var mmClose = document.getElementById('mmClose');
+    if(!hamb || !menu) return;
+    function open(){ menu.classList.add('open'); backdrop.classList.add('open'); hamb.classList.add('open'); }
+    function close(){ menu.classList.remove('open'); backdrop.classList.remove('open'); hamb.classList.remove('open'); }
+    hamb.addEventListener('click', function(){ menu.classList.contains('open') ? close() : open(); });
+    if(mmClose) mmClose.addEventListener('click', close);
+    if(backdrop) backdrop.addEventListener('click', close);
+    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+  })();
+
+
+})();
 </script>
 </body>
 </html>
