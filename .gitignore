@@ -14,3 +14,28 @@ assets/lottie/__test_*.html
 hero-carta-experiment.html
 Keyword*.csv
 __shot_*.html
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+out/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / Editor
+.idea/
+.vscode/
+*.swp
