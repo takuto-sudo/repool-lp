@@ -623,25 +623,22 @@
   .nd:nth-child(5) .nd-float{animation-delay:1.8s}
   .nd:nth-child(6) .nd-float{animation-delay:2.4s}
   @keyframes scnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-  .nd-ic{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;position:relative;opacity:0;
-    background:radial-gradient(circle at 33% 27%, rgba(46,224,143,.28) 0%, var(--navy) 46%, var(--navy-2) 100%);
-    box-shadow:0 16px 30px -10px rgba(6,19,9,.6), 0 0 26px -6px rgba(46,224,143,.55), inset 0 2px 7px rgba(255,255,255,.12), inset 0 -7px 13px rgba(0,0,0,.3)}
-  .nd-ic::after{content:"";position:absolute;top:9px;left:16px;width:22px;height:13px;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(3px);transform:rotate(-20deg)}
-  .nd-ic svg{width:26px;height:26px;position:relative;z-index:1}
-  /* WebGL光沢リング：バッジ枠をトーラス描画で置換（グリフは前面に維持） */
-  .nd-cv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;z-index:0}
-  /* リング有効時：CSSの塗り/内側グロスを消してリングの質感に委ねる（外周のドロップ＋緑光だけ残す） */
-  .nd-ic.has-ring{background:none;
-    box-shadow:0 14px 28px -12px rgba(6,19,9,.6), 0 0 24px -8px rgba(46,224,143,.42)}
-  .nd-ic.has-ring::after{display:none}
-  body.no-webgl .nd-cv{display:none}
+  /* SVG光沢リング（全端末で確実に描画）：バッジ枠＝トーラス／中央の穴に同質感アイコン */
+  .nd-ic{width:68px;height:68px;display:block;color:#fff;position:relative;opacity:0}
+  .nd-ic .ric{width:100%;height:100%;display:block;overflow:visible;
+    filter:drop-shadow(0 11px 15px rgba(4,16,9,.55))}
   .scn.in .nd-ic{animation:scnPop .6s var(--ease) forwards}
+  /* スクロールで来た時、左→右へ一度だけ順番に登場（接続→入金→自動運用→手数料→出金） */
   .scn.in .nd:nth-child(2) .nd-ic{animation-delay:0s}
-  .scn.in .nd:nth-child(3) .nd-ic{animation-delay:.13s}
-  .scn.in .nd:nth-child(4) .nd-ic{animation-delay:.26s}
-  .scn.in .nd:nth-child(5) .nd-ic{animation-delay:.39s}
-  .scn.in .nd:nth-child(6) .nd-ic{animation-delay:.52s}
-  @keyframes scnPop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+  .scn.in .nd:nth-child(3) .nd-ic{animation-delay:.3s}
+  .scn.in .nd:nth-child(4) .nd-ic{animation-delay:.6s}
+  .scn.in .nd:nth-child(5) .nd-ic{animation-delay:.9s}
+  .scn.in .nd:nth-child(6) .nd-ic{animation-delay:1.2s}
+  @keyframes scnPop{from{opacity:0;transform:scale(.8) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  /* リング共通：中央アイコンの光沢グリフ／回るスペキュラの光条（PC・モバイル共用） */
+  .ric-glyph{fill:none;stroke:url(#ricGlyph);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  .ric-sheen{transform-box:fill-box;transform-origin:center;animation:ricSheen 7s linear infinite}
+  @keyframes ricSheen{to{transform:rotate(360deg)}}
   .nd-lb{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;color:#e6efe9}
   /* モバイル：縦チェーン */
   .scn-m{display:none}
@@ -650,16 +647,10 @@
     .scn-m{display:block;max-width:310px;margin:0 auto;position:relative}
     .scn-m::before{content:"";position:absolute;left:33px;top:26px;bottom:26px;width:2px;background:var(--cyan);opacity:.4}
     .scn-mi{display:flex;align-items:center;gap:16px;padding:9px 0;position:relative}
-    .scn-mi .ic{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;z-index:1;position:relative;
-      background:radial-gradient(circle at 33% 27%, rgba(46,224,143,.28) 0%, var(--navy) 46%, var(--navy-2) 100%);
-      box-shadow:0 14px 26px -10px rgba(6,19,9,.55), 0 0 22px -6px rgba(46,224,143,.5), inset 0 2px 6px rgba(255,255,255,.12), inset 0 -6px 12px rgba(0,0,0,.3)}
-    .scn-mi .ic::after{content:"";position:absolute;top:9px;left:15px;width:20px;height:12px;border-radius:50%;background:rgba(255,255,255,.32);filter:blur(3px);transform:rotate(-20deg)}
-    .scn-mi .ic svg{width:24px;height:24px;position:relative;z-index:1}
-    /* WebGL光沢リング（モバイル）：PCと同質感のトーラスに置換 */
-    .scn-mi .ic .nd-cv{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;z-index:0}
-    .scn-mi .ic.has-ring{background:none;
-      box-shadow:0 12px 24px -12px rgba(6,19,9,.55), 0 0 20px -8px rgba(46,224,143,.4)}
-    .scn-mi .ic.has-ring::after{display:none}
+    /* SVG光沢リング（モバイル）：PCと同じトーラス／中央に光沢アイコン */
+    .scn-mi .ic{width:66px;height:66px;display:block;color:#fff;flex:none;z-index:1;position:relative}
+    .scn-mi .ic .ric{width:100%;height:100%;display:block;overflow:visible;
+      filter:drop-shadow(0 10px 14px rgba(4,16,9,.5))}
     .scn-mi b{font-size:15px;color:#e6efe9;font-weight:700}
     .scn-mtxt{display:flex;flex-direction:column;gap:3px}
     .scn-md{font-size:12px;color:#a7c3b6;font-weight:400;line-height:1.55}
@@ -1180,311 +1171,6 @@
 </script>
 
 <!-- ============================================================
-     WebGL：ご利用の流れ（#how）の5ステップアイコンを光沢トーラスで描画
-     ヒーローと同じ質感（フレネル反射・虹彩リム・エメラルド〜ライム）を
-     小さなリングアイコンへ縮小移植。各バッジに専用の小canvasを1枚差し込み、
-     グリフ(SVG)はHTMLのまま前面に重ねる（バッジ枠＝リング／中にグリフ）。
-     ・context数：表示中セット(PC or モバイル)のみmount＝最大5（画面越境時は
-       非表示側をWEBGL_lose_contextで破棄し常時5に抑制）＋ヒーロー1
-     ・rAF：このスクリプトで1本（ヒーローと合わせて計2本）
-     ・#howが画面外の間はrAFループの描画をスキップ（IntersectionObserver）
-     ・no-webgl／prefers-reduced-motion に対応
-     ============================================================ -->
-<script>
-(function(){
-  "use strict";
-
-  // ヒーロー側がWebGL不成立を検知済みなら、CSSバッジのまま何もしない
-  if(document.body.classList.contains("no-webgl")){ return; }
-
-  // 対象バッジ（PC：.nd-ic ／ モバイル：.scn-mi .ic）
-  var targets = [].slice.call(document.querySelectorAll("#how .nd-ic, #how .scn-mi .ic"));
-  if(!targets.length){ return; }
-
-  /* ---- 頂点シェーダー：画面いっぱいの三角形1枚 ---- */
-  var VERT = [
-    "attribute vec2 aPos;",
-    "void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }"
-  ].join("\n");
-
-  /* ---- フラグメントシェーダー：正面向きの光沢トーラス（透明背景）----
-     ヒーローの質感（envColor／フレネル／虹彩／スペキュラ）をそのまま流用。
-     背景は描かず、命中部＋グローを premultiplied-alpha で出力して合成する。 */
-  var FRAG = [
-    "precision highp float;",
-    "uniform vec2  uRes;",
-    "uniform float uTime;",
-    "uniform float uPhase;",  // リングごとの位相ずらし（動きを揃えすぎない）
-    "",
-    "float sdTorus(vec3 p, vec2 t){",
-    "  vec2 q = vec2(length(p.xz) - t.x, p.y);",
-    "  return length(q) - t.y;",
-    "}",
-    "mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.0,-s, 0.0,1.0,0.0, s,0.0,c); }",
-    "mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.0,0.0,0.0, 0.0,c,-s, 0.0,s,c); }",
-    "",
-    "mat3 gRot;",
-    "float map(vec3 p){",
-    "  vec3 q = gRot * p;",
-    "  return sdTorus(q, vec2(0.72, 0.28));",   // 中央にグリフが収まる穴径のリング
-    "}",
-    "",
-    "vec3 calcNormal(vec3 p){",
-    "  vec2 e = vec2(0.0018, 0.0);",
-    "  return normalize(vec3(",
-    "    map(p+e.xyy)-map(p-e.xyy),",
-    "    map(p+e.yxy)-map(p-e.yxy),",
-    "    map(p+e.yyx)-map(p-e.yyx)));",
-    "}",
-    "",
-    "vec3 envColor(vec3 r){",  // ヒーローと同一の環境反射
-    "  float up = clamp(r.y*0.5+0.5, 0.0, 1.0);",
-    "  vec3 sky = mix(vec3(0.002,0.010,0.007), vec3(0.010,0.060,0.038), up);",
-    "  float k = pow(max(dot(r, normalize(vec3(0.32,0.82,0.42))), 0.0), 50.0);",
-    "  sky += mix(vec3(0.4,1.0,0.65), vec3(1.0,1.0,0.95), k) * k * 2.4;",
-    "  float kw = pow(max(dot(r, normalize(vec3(0.32,0.82,0.42))), 0.0), 6.0);",
-    "  sky += vec3(0.10,0.55,0.33) * kw;",
-    "  float f = pow(max(dot(r, normalize(vec3(-0.6,0.25,0.4))), 0.0), 10.0);",
-    "  sky += vec3(0.06,0.34,0.20) * f;",
-    "  float b = pow(max(dot(r, normalize(vec3(0.1,-0.7,0.5))), 0.0), 14.0);",
-    "  sky += vec3(0.03,0.14,0.09) * b;",
-    "  return sky;",
-    "}",
-    "",
-    "void main(){",
-    "  vec2 uv = (gl_FragCoord.xy - 0.5*uRes) / uRes.y;",
-    "  // ほぼ正面向き＋ゆるやかな首振りで、金属光沢のハイライトが流れる",
-    "  gRot = rotX(0.30 + sin(uTime*0.6 + uPhase)*0.12) * rotY(0.30 + sin(uTime*0.5 + uPhase*1.3)*0.24);",
-    "",
-    "  vec3 ro = vec3(0.0, 0.0, 4.6);",
-    "  vec3 rd = normalize(vec3(uv, -2.4));",
-    "",
-    "  float t = 0.0;",
-    "  float glow = 0.0;",
-    "  bool hit = false;",
-    "  vec3 p;",
-    "  for(int i=0;i<64;i++){",
-    "    p = ro + rd*t;",
-    "    float d = map(p);",
-    "    glow += 0.010 / (1.0 + d*d*120.0);",
-    "    if(d < 0.0016){ hit = true; break; }",
-    "    t += d;",
-    "    if(t > 9.0) break;",
-    "  }",
-    "",
-    "  vec3 col = vec3(0.0);",
-    "  float alpha = 0.0;",
-    "",
-    "  if(hit){",
-    "    vec3 n = calcNormal(p);",
-    "    vec3 v = -rd;",
-    "    vec3 refl = reflect(rd, n);",
-    "",
-    "    float fres = pow(clamp(1.0 - dot(n, v), 0.0, 1.0), 3.2);",
-    "    vec3 env = envColor(refl);",
-    "",
-    "    vec3 lig = normalize(vec3(0.5, 0.8, 0.5));",
-    "    vec3 h = normalize(lig + v);",
-    "    float ndh = max(dot(n, h), 0.0);",
-    "    float specWide  = pow(ndh, 26.0);",
-    "    float specSharp = pow(ndh, 260.0);",
-    "    vec3 lig2 = normalize(vec3(-0.55, -0.15, 0.55));",
-    "    float spec2 = pow(max(dot(n, normalize(lig2 + v)), 0.0), 20.0);",
-    "",
-    "    vec3 base = vec3(0.006, 0.026, 0.018);",
-    "    float diff = max(dot(n, lig), 0.0);",
-    "    base += vec3(0.012,0.060,0.038) * diff;",
-    "",
-    "    vec3 irid = mix(vec3(0.06,0.60,0.36), vec3(0.30,1.0,0.68), 0.5+0.5*sin(fres*6.0 + refl.y*3.0));",
-    "",
-    "    vec3 metalTint = vec3(0.42, 0.88, 0.64);",
-    "    col = base;",
-    "    col = mix(col, env * metalTint, clamp(0.55 + 0.45*fres, 0.0, 1.0));",
-    "    col += irid * pow(fres, 1.5) * 1.30;",
-    "    col += vec3(0.35,0.95,0.6) * specWide * 0.9;",
-    "    col += vec3(1.0,1.0,0.97) * specSharp * 2.6;",
-    "    col += vec3(0.16,0.7,0.42) * spec2 * 0.4;",
-    "    alpha = 1.0;",
-    "  }",
-    "",
-    "  // エメラルドの淡いハロー：色とアルファに寄与しリングの縁を柔らかく",
-    "  col += vec3(0.05,0.34,0.20) * glow;",
-    "  alpha = clamp(alpha + glow*3.2, 0.0, 1.0);",
-    "",
-    "  col = pow(clamp(col, 0.0, 1.0), vec3(0.4545));",
-    "  gl_FragColor = vec4(col * alpha, alpha);",  // premultiplied alpha
-    "}"
-  ].join("\n");
-
-  /* ---- 1つのバッジにリングをmount：専用context＋描画クロージャを返す ---- */
-  function compile(gl, type, src){
-    var sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
-      console.warn("[flow-ring] shader compile error:", gl.getShaderInfoLog(sh));
-      return null;
-    }
-    return sh;
-  }
-
-  function mount(el, phase){
-    var cv = document.createElement("canvas");
-    cv.className = "nd-cv";
-    cv.setAttribute("aria-hidden", "true");
-    el.appendChild(cv);
-
-    var gl = null;
-    try{
-      gl = cv.getContext("webgl", {antialias:true, alpha:true, premultipliedAlpha:true, powerPreference:"low-power"})
-        || cv.getContext("experimental-webgl", {antialias:true, alpha:true, premultipliedAlpha:true});
-    }catch(e){ gl = null; }
-    if(!gl){ el.removeChild(cv); return null; }
-
-    var vs = compile(gl, gl.VERTEX_SHADER, VERT);
-    var fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    var prog = null;
-    if(vs && fs){
-      prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){
-        console.warn("[flow-ring] program link error:", gl.getProgramInfoLog(prog));
-        prog = null;
-      }
-    }
-    if(!prog){ el.removeChild(cv); return null; }
-
-    gl.useProgram(prog);
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-    var aPos = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    // premultiplied-alpha 合成（透明背景に重ねる）
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0.0, 0.0, 0.0, 0.0);
-
-    var uRes   = gl.getUniformLocation(prog, "uRes");
-    var uTime  = gl.getUniformLocation(prog, "uTime");
-    var uPhase = gl.getUniformLocation(prog, "uPhase");
-    gl.uniform1f(uPhase, phase);
-
-    var entry = {
-      el: el, cv: cv, gl: gl,
-      resize: function(){
-        var w = cv.clientWidth || el.clientWidth;
-        var h = cv.clientHeight || el.clientHeight;
-        if(!w || !h){ return false; }
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var pw = Math.max(1, Math.round(w * dpr));
-        var ph = Math.max(1, Math.round(h * dpr));
-        if(cv.width !== pw || cv.height !== ph){
-          cv.width = pw; cv.height = ph;
-        }
-        gl.viewport(0, 0, pw, ph);
-        gl.uniform2f(uRes, pw, ph);
-        return true;
-      },
-      draw: function(seconds){
-        gl.uniform1f(uTime, seconds);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      },
-      destroy: function(){
-        var ext = gl.getExtension("WEBGL_lose_context");
-        if(ext){ ext.loseContext(); }
-        if(cv.parentNode){ cv.parentNode.removeChild(cv); }
-        el.classList.remove("has-ring");
-      }
-    };
-    entry.resize();
-    el.classList.add("has-ring");
-    return entry;
-  }
-
-  /* ---- 表示中のバッジだけmount／非表示になったらcontextを破棄 ---- */
-  var mounted = [];           // 現在mount済みのentry配列
-  var mountedEls = [];        // 対応するel（インデックス一致）
-  var anyGL = false;          // 1つでもGL成立したか（no-webgl判定用）
-
-  function isVisible(el){ return el.offsetParent !== null && el.clientWidth > 0; }
-
-  function sync(){
-    // 表示になったものをmount
-    for(var i=0;i<targets.length;i++){
-      var el = targets[i];
-      var idx = mountedEls.indexOf(el);
-      if(isVisible(el) && idx === -1){
-        var phase = i * 1.15;              // ノードごとに位相をずらす
-        var e = mount(el, phase);
-        if(e){ mounted.push(e); mountedEls.push(el); anyGL = true; }
-      }else if(!isVisible(el) && idx !== -1){
-        // 非表示（画面幅の越境など）→ contextを解放して常時5枚に抑える
-        mounted[idx].destroy();
-        mounted.splice(idx, 1);
-        mountedEls.splice(idx, 1);
-      }
-    }
-  }
-
-  sync();
-  // 一度もGLが成立しなかった場合はフォールバックへ寄せる（CSSバッジ表示）
-  if(!anyGL && !mounted.length){
-    // ヒーローが成立している環境では通常起きない。保険として個別バッジのまま。
-    return;
-  }
-
-  /* ---- リサイズ：再mount判定＋各canvasのサイズ更新 ---- */
-  var resizeTimer = null;
-  function onResize(){
-    sync();
-    for(var i=0;i<mounted.length;i++){ mounted[i].resize(); }
-    if(reduce){ drawStatic(); }   // 静止モードは都度1フレーム描き直す
-  }
-  window.addEventListener("resize", function(){
-    if(resizeTimer){ clearTimeout(resizeTimer); }
-    resizeTimer = setTimeout(onResize, 150);
-  });
-
-  /* ---- #howが画面内にある時だけ描画（オフスクリーン負荷を抑制）---- */
-  var inView = true;
-  var how = document.getElementById("how");
-  if(how && "IntersectionObserver" in window){
-    inView = false;
-    new IntersectionObserver(function(entries){
-      inView = entries[0].isIntersecting;
-    }, {rootMargin:"120px"}).observe(how);
-  }
-
-  /* ---- reduced-motion：回転を止め静止した光沢リングを1フレーム描画 ---- */
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function drawStatic(){
-    for(var i=0;i<mounted.length;i++){ mounted[i].draw(6.0); }
-  }
-  if(reduce){
-    drawStatic();
-    return;
-  }
-
-  /* ---- rAFループ（このスクリプトで1本）---- */
-  var start = performance.now();
-  function loop(now){
-    if(inView){
-      var s = (now - start) * 0.001;
-      for(var i=0;i<mounted.length;i++){ mounted[i].draw(s); }
-    }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-</script>
-
-<!-- ============================================================
      対応クリプト通貨帯（フラットなティッカー一覧）
      ============================================================ -->
 <section class="cbar" aria-label="対応クリプト通貨">
@@ -1639,6 +1325,43 @@
      ご利用の流れ（Flow・make風シナリオ図・ダーク）
      ============================================================ -->
 <section class="sec how rv" id="how">
+  <!-- ============================================================
+       光沢リング共有defs（グラデ／フィルタ）— 各ステップアイコンから
+       url(#...)で参照して5つの見た目を統一。SVGなので全端末で確実に描画。
+       ・ricTube  : トーラス本体の指向性ライティング（左上=明／右下=暗）
+       ・ricRim   : 外周の虹彩リム（白〜ライム〜濃緑）
+       ・ricGlyph : 中央アイコンの光沢グラデ（白ハイライト→ライム→エメラルド）
+       ・ricSheen : リング上を巡るスペキュラの光条
+       ・ricBlur/ricBlurS : 外周グロー／スペキュラのぼかし
+       ============================================================ -->
+  <svg class="ric-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="ricTube" gradientUnits="userSpaceOnUse" x1="20" y1="16" x2="80" y2="84">
+        <stop offset="0" stop-color="#c8fadd"/>
+        <stop offset=".28" stop-color="#4fe39a"/>
+        <stop offset=".55" stop-color="#1f9d63"/>
+        <stop offset=".8" stop-color="#0b5033"/>
+        <stop offset="1" stop-color="#05271a"/>
+      </linearGradient>
+      <linearGradient id="ricRim" gradientUnits="userSpaceOnUse" x1="18" y1="18" x2="82" y2="82">
+        <stop offset="0" stop-color="#eafff4"/>
+        <stop offset=".5" stop-color="#5ff0ad"/>
+        <stop offset="1" stop-color="#0f6b45"/>
+      </linearGradient>
+      <linearGradient id="ricGlyph" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eafff4"/>
+        <stop offset=".5" stop-color="#7ff0b8"/>
+        <stop offset="1" stop-color="#22a869"/>
+      </linearGradient>
+      <linearGradient id="ricSheen" gradientUnits="userSpaceOnUse" x1="14" y1="14" x2="60" y2="60">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="ricBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.4"/></filter>
+      <filter id="ricBlurS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.7"/></filter>
+    </defs>
+  </svg>
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow on-dark">Flow</span>
@@ -1663,11 +1386,11 @@
         <circle class="dot" r="5.5" filter="url(#scnGlow)" opacity="0"><set attributeName="opacity" to="1" begin="1.3s" fill="freeze"/><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M500,126 C600,126 590,277 690,277"/></circle>
         <circle class="dot" r="5.5" filter="url(#scnGlow)" opacity="0"><set attributeName="opacity" to="1" begin="1.95s" fill="freeze"/><animateMotion dur="2.6s" begin="1.95s" repeatCount="indefinite" path="M690,277 C790,277 790,143 890,143"/></circle>
       </svg>
-      <div class="nd" style="left:11%;top:34%"><span class="nd-float"><span class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></span></span><span class="nd-lb">接続</span></div>
-      <div class="nd" style="left:31%;top:66%"><span class="nd-float"><span class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span></span><span class="nd-lb">入金</span></div>
-      <div class="nd" style="left:50%;top:30%"><span class="nd-float"><span class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M21 3v6h-6"/></svg></span></span><span class="nd-lb">自動運用</span></div>
-      <div class="nd" style="left:69%;top:66%"><span class="nd-float"><span class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span></span><span class="nd-lb">手数料</span></div>
-      <div class="nd" style="left:89%;top:34%"><span class="nd-float"><span class="nd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg></span></span><span class="nd-lb">出金</span></div>
+      <div class="nd" style="left:11%;top:34%"><span class="nd-float"><span class="nd-ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></g></svg></span></span><span class="nd-lb">接続</span></div>
+      <div class="nd" style="left:31%;top:66%"><span class="nd-float"><span class="nd-ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></g></svg></span></span><span class="nd-lb">入金</span></div>
+      <div class="nd" style="left:50%;top:30%"><span class="nd-float"><span class="nd-ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M21 12a9 9 0 1 1-9-9M21 3v6h-6"/></g></svg></span></span><span class="nd-lb">自動運用</span></div>
+      <div class="nd" style="left:69%;top:66%"><span class="nd-float"><span class="nd-ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></g></svg></span></span><span class="nd-lb">手数料</span></div>
+      <div class="nd" style="left:89%;top:34%"><span class="nd-float"><span class="nd-ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></g></svg></span></span><span class="nd-lb">出金</span></div>
     </div>
 
     <!-- PC：ステップ説明グリッド（図の下） -->
@@ -1681,11 +1404,11 @@
 
     <!-- モバイル：縦チェーン -->
     <div class="scn-m">
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></span><div class="scn-mtxt"><b>ウォレットを接続</b><span class="scn-md">お手持ちのウォレットをRePoolのサイトに接続します。</span></div></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg></span><div class="scn-mtxt"><b>資金を預ける</b><span class="scn-md">運用に使う暗号資産を送ります。$1,000相当から、金額はご自身で決められます。</span></div></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M21 3v6h-6"/></svg></span><div class="scn-mtxt"><b>RePoolが自動運用</b><span class="scn-md">複数のDeFiプールへ自動で配分し、状況に合わせて調整します。あなたの作業はありません。</span></div></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><div class="scn-mtxt"><b>手数料収入を受け取る</b><span class="scn-md">プールで発生した取引手数料が、収入として日々積み上がっていきます。</span></div></div>
-      <div class="scn-mi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></svg></span><div class="scn-mtxt"><b>いつでも出金</b><span class="scn-md">元本も手数料収入も、マイページからいつでもご自身で出金できます。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></g></svg></span><div class="scn-mtxt"><b>ウォレットを接続</b><span class="scn-md">お手持ちのウォレットをRePoolのサイトに接続します。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M12 3v10m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></g></svg></span><div class="scn-mtxt"><b>資金を預ける</b><span class="scn-md">運用に使う暗号資産を送ります。$1,000相当から、金額はご自身で決められます。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M21 12a9 9 0 1 1-9-9M21 3v6h-6"/></g></svg></span><div class="scn-mtxt"><b>RePoolが自動運用</b><span class="scn-md">複数のDeFiプールへ自動で配分し、状況に合わせて調整します。あなたの作業はありません。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></g></svg></span><div class="scn-mtxt"><b>手数料収入を受け取る</b><span class="scn-md">プールで発生した取引手数料が、収入として日々積み上がっていきます。</span></div></div>
+      <div class="scn-mi"><span class="ic"><svg class="ric" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32.5" fill="none" stroke="#2ee08f" stroke-width="15" opacity=".33" filter="url(#ricBlur)"/><circle cx="50" cy="50" r="32" fill="none" stroke="url(#ricTube)" stroke-width="15"/><circle cx="50" cy="50" r="35.4" fill="none" stroke="url(#ricRim)" stroke-width="2" opacity=".28"/><circle cx="50" cy="50" r="24.8" fill="none" stroke="#04180f" stroke-width="2.6" opacity=".55"/><circle cx="50" cy="50" r="24.9" fill="none" stroke="#9dffcf" stroke-width="0.9" opacity=".38"/><circle cx="50" cy="50" r="39.3" fill="none" stroke="url(#ricRim)" stroke-width="1.3" opacity=".9"/><path d="M32 18.8A36 36 0 0 0 15.2 40.7" fill="none" stroke="#eafff5" stroke-width="3" stroke-linecap="round" opacity=".7" filter="url(#ricBlurS)"/><path d="M35 21.7A32 32 0 0 0 20.3 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity=".92"/><path d="M68 81.2A36 36 0 0 0 84.8 59.3" fill="none" stroke="#bfffe0" stroke-width="1.3" stroke-linecap="round" opacity=".4" filter="url(#ricBlurS)"/><circle class="ric-sheen" cx="50" cy="50" r="35" fill="none" stroke="url(#ricSheen)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="20 300" filter="url(#ricBlurS)"/><g class="ric-glyph" transform="translate(50 50) scale(1.4) translate(-12 -12)"><path d="M12 21V11m0 0l-4 4m4-4l4 4M5 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"/></g></svg></span><div class="scn-mtxt"><b>いつでも出金</b><span class="scn-md">元本も手数料収入も、マイページからいつでもご自身で出金できます。</span></div></div>
     </div>
   </div>
 </section>
